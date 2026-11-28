@@ -1,7 +1,12 @@
+import { MikroOrmModule } from '@mikro-orm/nestjs';
+import { AuthenticationModule, type Duration } from '@nestjs/authentication';
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import mikroOrmConfig from './mikro-orm.config.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,6 +20,21 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'helpdesk',
     }),
+    ConfigModule.forRoot({ isGlobal: true }),
+    MikroOrmModule.forRoot(mikroOrmConfig),
+    AuthenticationModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        accessToken: {
+          key: config.getOrThrow<string>('JWT_SECRET'),
+          issuer: 'helpdesk',
+          audience: 'helpdesk',
+          ttl: config.get<string>('JWT_TTL', '8h') as Duration,
+        },
+        refreshToken: false,
+      }),
+    }),
+    EventEmitterModule.forRoot(),
   ],
   controllers: [AppController],
   providers: [AppService],
