@@ -6,61 +6,79 @@ A documentação do projeto e os padrões de código estão no Notion: **Help De
 
 ## Pré-requisitos
 
-- Node.js 24
 - Docker com Docker Compose
+- Node.js 24 na máquina, para o editor e o lint funcionarem
 
-## Primeira vez
+## Rodando com Docker
 
 ```bash
-npm install
 cp .env.example .env
-npm run db:up
-npm run db:migrate
+npm install
+docker compose up --build
 ```
 
 Troque o `JWT_SECRET` do `.env` por um valor aleatório (`openssl rand -hex 32`).
 
-## Rodando
+O `APP_ENV` do `.env` escolhe qual imagem o serviço `app` usa:
 
-Em dois terminais:
+| `APP_ENV` | O que sobe                                                                                                                  |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `dev`     | API e Vite no mesmo container, com recarga automática. Instala as dependências e aplica as migrations ao subir              |
+| `prod`    | API e front já compilados. Aplica as migrations e sobe a API, que também serve o front. O código da sua máquina não é usado |
+
+Trocou o `APP_ENV`? Rode `docker compose up --build` de novo.
+
+| Endereço                  | `dev`         | `prod` |
+| ------------------------- | ------------- | ------ |
+| http://localhost:5173     | Front no Vite | —      |
+| http://localhost:3000     | —             | Front  |
+| http://localhost:3000/api | API           | API    |
+| `localhost:3307`          | MySQL         | MySQL  |
+
+Se alguma porta já estiver em uso, troque no `.env` com `APP_PORT`, `CLIENT_PORT` ou `DB_PORT`.
+
+Comandos do projeto rodam dentro do container:
 
 ```bash
-npm run start:dev
-npm run client:dev
+docker compose exec app npm run db:migration:create
+docker compose exec app npm run db:migrate
+docker compose exec app npm run db:seed
 ```
 
-- API: http://localhost:3000/api
-- Front: http://localhost:5173 (as chamadas para `/api` vão para a API pelo proxy do Vite)
+Mudou o `package.json`? Rode `docker compose restart app`. As dependências do container ficam num volume próprio, separado do `node_modules` da sua máquina.
+
+Não rode `npx nest start --watch` na máquina ao mesmo tempo que o Docker com `APP_ENV=dev`: os dois usam a mesma pasta `dist/`.
+
+Em produção, `DB_PASSWORD`, `DB_ROOT_PASSWORD` e `JWT_SECRET` precisam ter valores de verdade.
 
 ## Scripts
 
-| Script                        | O que faz                                                            |
-| ----------------------------- | -------------------------------------------------------------------- |
-| `npm run start:dev`           | Sobe a API com recarga automática                                    |
-| `npm run client:dev`          | Sobe o front                                                         |
-| `npm run client:build`        | Gera o front em `build/client`                                       |
-| `npm run db:up`               | Sobe o MySQL no Docker (porta 3307)                                  |
-| `npm run db:migration:create` | Gera uma migration a partir das mudanças nas entidades               |
-| `npm run db:migrate`          | Aplica as migrations pendentes                                       |
-| `npm run db:seed`             | Roda `database/seeders/DatabaseSeeder.ts`                            |
-| `npm test`                    | Testes unitários                                                     |
-| `npm run lint`                | Oxlint em `src/`, `client/` e `database/`                            |
-| `npm run lint:fix`            | Corrige o que o lint consegue sozinho                                |
-| `npm run format`              | Formata tudo com Prettier                                            |
-| `npm run format:check`        | Só confere a formatação                                              |
-| `npm run check`               | Lint, formatação e tipos do back e do front (rode antes de abrir PR) |
+| Script                        | O que faz                                                      |
+| ----------------------------- | -------------------------------------------------------------- |
+| `npm run dev`                 | `docker compose up`                                            |
+| `npm run build`               | Compila a API e o front                                        |
+| `npm test`                    | Testes com Vitest                                              |
+| `npm run lint`                | Oxlint em `src/`, `client/` e `database/`                      |
+| `npm run format`              | Formata tudo com Prettier                                      |
+| `npm run check`               | Lint, formatação e tipos do back e do front (rode antes de PR) |
+| `npm run db:migration:create` | Gera uma migration a partir das mudanças nas entidades         |
+| `npm run db:migrate`          | Aplica as migrations pendentes                                 |
+| `npm run db:seed`             | Roda `database/seeders/DatabaseSeeder.ts`                      |
+
+O `dev:container` é o comando que o container roda no `APP_ENV=dev`; não precisa chamar.
 
 ## O que já está configurado
 
 | Peça                  | Onde                                                                       | Como usar                                                                            |
 | --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Variáveis de ambiente | `@nestjs/config`, `.env`                                                   | Injete o `ConfigService`                                                             |
-| Banco                 | `src/mikro-orm.config.ts`                                                  | Arquivos `*.entity.ts` em `src/` são carregados sozinhos                             |
+| Variáveis de ambiente | `src/config/env.ts` (Zod)                                                  | Importe `env` em vez de usar `process.env`; nova variável entra no schema            |
+| Banco                 | `src/config/mikro-orm.config.ts`                                           | Arquivos `*.entity.ts` em `src/` são carregados sozinhos                             |
 | Migrations e seeds    | `database/`                                                                | Mudou uma entidade, rode `db:migration:create`                                       |
-| Validação             | `ValidationPipe` global com `whitelist`                                    | DTOs com `class-validator`                                                           |
+| Validação             | `StandardSchemaValidationPipe` global                                      | Schemas Zod nas rotas: `@Body({ schema })`, `@Param('id', { schema })`               |
 | Autenticação JWT      | `@nestjs/authentication` no `AppModule`                                    | Toda rota exige login, exceto as `@Public()`                                         |
 | Eventos               | `@nestjs/event-emitter`                                                    | `EventEmitter2` e `@OnEvent()`                                                       |
-| Prefixo e CORS        | `src/main.ts`                                                              | Rotas ficam em `/api`, front liberado no CORS                                        |
+| Prefixo `/api`        | `src/main.ts`                                                              | Todas as rotas da API ficam em `/api`                                                |
+| Front em produção     | `ServeStaticModule` no `AppModule`                                         | Com `NODE_ENV=production`, o Nest serve `build/client`                               |
 | Front                 | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/` |
 
 Entidades usam os decorators de `@mikro-orm/decorators/legacy`. Declare o tipo em cada `@Property({ type: ... })` e use `Rel<>` em relações que formam ciclo de import.
