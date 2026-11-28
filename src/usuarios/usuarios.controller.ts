@@ -1,3 +1,4 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { idSchema } from '../comum/id.schema.js';
 import { Papel } from '../comum/papel.enum.js';
@@ -8,6 +9,7 @@ import { type CriarUsuarioDto, criarUsuarioSchema } from './dto/criar-usuario.dt
 import type { Usuario } from './usuario.entity.js';
 import { UsuariosService } from './usuarios.service.js';
 
+@ApiTags('usuarios')
 @Controller('usuarios')
 @Perfis(Papel.ADMIN)
 export class UsuariosController {
