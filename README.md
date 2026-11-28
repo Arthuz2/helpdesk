@@ -34,18 +34,21 @@ npm run client:dev
 
 ## Scripts
 
-| Script | O que faz |
-| --- | --- |
-| `npm run start:dev` | Sobe a API com recarga automática |
-| `npm run client:dev` | Sobe o front |
-| `npm run client:build` | Gera o front em `build/client` |
-| `npm run db:up` | Sobe o MySQL no Docker (porta 3307) |
-| `npm run db:migration:create` | Gera uma migration a partir das mudanças nas entidades |
-| `npm run db:migrate` | Aplica as migrations pendentes |
-| `npm run db:seed` | Roda `database/seeders/DatabaseSeeder.ts` |
-| `npm test` | Testes unitários |
-| `npm run lint` | Lint |
-| `npm run format` | Prettier |
+| Script                        | O que faz                                                            |
+| ----------------------------- | -------------------------------------------------------------------- |
+| `npm run start:dev`           | Sobe a API com recarga automática                                    |
+| `npm run client:dev`          | Sobe o front                                                         |
+| `npm run client:build`        | Gera o front em `build/client`                                       |
+| `npm run db:up`               | Sobe o MySQL no Docker (porta 3307)                                  |
+| `npm run db:migration:create` | Gera uma migration a partir das mudanças nas entidades               |
+| `npm run db:migrate`          | Aplica as migrations pendentes                                       |
+| `npm run db:seed`             | Roda `database/seeders/DatabaseSeeder.ts`                            |
+| `npm test`                    | Testes unitários                                                     |
+| `npm run lint`                | Oxlint em `src/`, `client/` e `database/`                            |
+| `npm run lint:fix`            | Corrige o que o lint consegue sozinho                                |
+| `npm run format`              | Formata tudo com Prettier                                            |
+| `npm run format:check`        | Só confere a formatação                                              |
+| `npm run check`               | Lint, formatação e tipos do back e do front (rode antes de abrir PR) |
 
 ## O que já está configurado
 
