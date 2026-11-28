@@ -4,6 +4,7 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { Module } from '@nestjs/common';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import { AuthModule } from './auth/auth.module.js';
 import { env } from './config/env.js';
 import mikroOrmConfig from './config/mikro-orm.config.js';
 
@@ -20,6 +21,7 @@ import mikroOrmConfig from './config/mikro-orm.config.js';
       refreshToken: false,
     }),
     EventEmitterModule.forRoot(),
+    AuthModule,
     ...(env.NODE_ENV === 'production'
       ? [
           ServeStaticModule.forRoot({
