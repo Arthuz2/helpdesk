@@ -7,6 +7,8 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "dev": "docker compose up",
+    "dev:container": "npm install --no-audit --no-fund && mikro-orm migration:up && (vite --host 0.0.0.0 & nest start --watch)",
     "build": "nest build && vite build",
     "deploy": "nest deploy",
     "format": "prettier --write .",
@@ -31,6 +33,7 @@
     "check": "npm run lint && npm run format:check && tsc --noEmit -p tsconfig.json && tsc -p tsconfig.client.json"
   },
   "dependencies": {
+    "@mikro-orm/cli": "^7.2.13",
     "@mikro-orm/core": "^7.2.13",
     "@mikro-orm/decorators": "^7.2.13",
     "@mikro-orm/migrations": "^7.2.13",
@@ -52,7 +55,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@mikro-orm/cli": "^7.2.13",
     "@nestjs/cli": "^12.0.0",
     "@nestjs/schematics": "^12.0.0",
     "@nestjs/testing": "^12.0.1",
