@@ -52,15 +52,15 @@ npm run client:dev
 
 ## O que já está configurado
 
-| Peça | Onde | Como usar |
-| --- | --- | --- |
-| Variáveis de ambiente | `@nestjs/config`, `.env` | Injete o `ConfigService` |
-| Banco | `src/mikro-orm.config.ts` | Arquivos `*.entity.ts` em `src/` são carregados sozinhos |
-| Migrations e seeds | `database/` | Mudou uma entidade, rode `db:migration:create` |
-| Validação | `ValidationPipe` global com `whitelist` | DTOs com `class-validator` |
-| Autenticação JWT | `@nestjs/authentication` no `AppModule` | Toda rota exige login, exceto as `@Public()` |
-| Eventos | `@nestjs/event-emitter` | `EventEmitter2` e `@OnEvent()` |
-| Prefixo e CORS | `src/main.ts` | Rotas ficam em `/api`, front liberado no CORS |
-| Front | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/` |
+| Peça                  | Onde                                                                       | Como usar                                                                            |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Variáveis de ambiente | `@nestjs/config`, `.env`                                                   | Injete o `ConfigService`                                                             |
+| Banco                 | `src/mikro-orm.config.ts`                                                  | Arquivos `*.entity.ts` em `src/` são carregados sozinhos                             |
+| Migrations e seeds    | `database/`                                                                | Mudou uma entidade, rode `db:migration:create`                                       |
+| Validação             | `ValidationPipe` global com `whitelist`                                    | DTOs com `class-validator`                                                           |
+| Autenticação JWT      | `@nestjs/authentication` no `AppModule`                                    | Toda rota exige login, exceto as `@Public()`                                         |
+| Eventos               | `@nestjs/event-emitter`                                                    | `EventEmitter2` e `@OnEvent()`                                                       |
+| Prefixo e CORS        | `src/main.ts`                                                              | Rotas ficam em `/api`, front liberado no CORS                                        |
+| Front                 | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/` |
 
 Entidades usam os decorators de `@mikro-orm/decorators/legacy`. Declare o tipo em cada `@Property({ type: ... })` e use `Rel<>` em relações que formam ciclo de import.
