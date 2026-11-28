@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { z } from 'zod';
+import { Ambiente } from './ambiente.enum.js';
 
 if (existsSync('.env')) {
   process.loadEnvFile();
@@ -8,7 +9,7 @@ if (existsSync('.env')) {
 const duracao = z.templateLiteral([z.number(), z.enum(['ms', 's', 'm', 'h', 'd', 'w'])]);
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  NODE_ENV: z.enum(Ambiente).default(Ambiente.DESENVOLVIMENTO),
 
   DB_HOST: z.string().min(1),
   DB_PORT: z.coerce.number().int().positive(),

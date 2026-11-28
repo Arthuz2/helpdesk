@@ -5,6 +5,7 @@ import { Module } from '@nestjs/common';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { AuthModule } from './auth/auth.module.js';
+import { Ambiente } from './config/ambiente.enum.js';
 import { env } from './config/env.js';
 import mikroOrmConfig from './config/mikro-orm.config.js';
 
@@ -22,7 +23,7 @@ import mikroOrmConfig from './config/mikro-orm.config.js';
     }),
     EventEmitterModule.forRoot(),
     AuthModule,
-    ...(env.NODE_ENV === 'production'
+    ...(env.NODE_ENV === Ambiente.PRODUCAO
       ? [
           ServeStaticModule.forRoot({
             rootPath: resolve('build/client'),
