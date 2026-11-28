@@ -6,5 +6,16 @@
   },
   "env": {
     "node": true
-  }
+  },
+  "overrides": [
+    {
+      "files": ["client/**"],
+      "plugins": ["react", "typescript", "oxc"],
+      "env": { "browser": true, "node": false },
+      "rules": {
+        "react/rules-of-hooks": "error",
+        "react/only-export-components": ["warn", { "allowConstantExport": true }]
+      }
+    }
+  ]
 }
