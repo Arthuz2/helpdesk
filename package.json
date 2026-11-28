@@ -14,7 +14,7 @@
     "lint": "oxlint --type-aware src/ client/ database/",
     "format": "prettier --write .",
     "check": "oxlint --type-aware src/ client/ database/ && prettier --check . && tsc --noEmit -p tsconfig.json && tsc -p tsconfig.client.json",
-    "db:migration:create": "mikro-orm migration:create",
+    "db:migration:create": "mikro-orm migration:create && prettier --write database/migrations",
     "db:migrate": "mikro-orm migration:up",
     "db:seed": "mikro-orm seeder:run"
   },

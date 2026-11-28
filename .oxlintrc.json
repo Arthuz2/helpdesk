@@ -10,7 +10,7 @@
     "node": true,
     "es2024": true
   },
-  "ignorePatterns": ["dist/**", "build/**", "node_modules/**", "database/migrations/**"],
+  "ignorePatterns": ["dist/**", "build/**", "node_modules/**"],
   "rules": {
     "eqeqeq": [
       "error",
