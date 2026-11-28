@@ -1,6 +1,9 @@
 import type { EntityManager } from '@mikro-orm/core';
 import { Seeder } from '@mikro-orm/seeder';
+import { AdministradorSeeder } from './AdministradorSeeder.js';
 
 export class DatabaseSeeder extends Seeder {
-  async run(_em: EntityManager): Promise<void> {}
+  run(em: EntityManager): Promise<void> {
+    return this.call(em, [AdministradorSeeder]);
+  }
 }

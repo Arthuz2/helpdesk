@@ -19,6 +19,9 @@ const envSchema = z.object({
 
   JWT_SECRET: z.string().min(32),
   JWT_TTL: duracao.default('8h'),
+
+  SEED_ADMIN_EMAIL: z.email().default('admin@helpdesk.local'),
+  SEED_ADMIN_SENHA: z.string().min(8).default('admin123'),
 });
 
 const resultado = envSchema.safeParse(process.env);
