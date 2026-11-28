@@ -28,12 +28,13 @@ O `APP_ENV` do `.env` escolhe qual imagem o serviço `app` usa:
 
 Trocou o `APP_ENV`? Rode `docker compose up --build` de novo.
 
-| Endereço                  | `dev`         | `prod` |
-| ------------------------- | ------------- | ------ |
-| http://localhost:5173     | Front no Vite | —      |
-| http://localhost:3000     | —             | Front  |
-| http://localhost:3000/api | API           | API    |
-| `localhost:3307`          | MySQL         | MySQL  |
+| Endereço                       | `dev`         | `prod` |
+| ------------------------------ | ------------- | ------ |
+| http://localhost:5173          | Front no Vite | —      |
+| http://localhost:3000          | —             | Front  |
+| http://localhost:3000/api      | API           | API    |
+| http://localhost:3000/api/docs | Swagger       | —      |
+| `localhost:3307`               | MySQL         | MySQL  |
 
 Se alguma porta já estiver em uso, troque no `.env` com `APP_PORT`, `CLIENT_PORT` ou `DB_PORT`.
 
@@ -69,17 +70,18 @@ O `dev:container` é o comando que o container roda no `APP_ENV=dev`; não preci
 
 ## O que já está configurado
 
-| Peça                  | Onde                                                                       | Como usar                                                                            |
-| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Variáveis de ambiente | `src/config/env.ts` (Zod)                                                  | Importe `env` em vez de usar `process.env`; nova variável entra no schema            |
-| Banco                 | `src/config/mikro-orm.config.ts`                                           | Arquivos `*.entity.ts` em `src/` são carregados sozinhos                             |
-| Migrations e seeds    | `database/`                                                                | Mudou uma entidade, rode `db:migration:create`                                       |
-| Validação             | `StandardSchemaValidationPipe` global                                      | Schemas Zod nas rotas: `@Body({ schema })`, `@Param('id', { schema })`               |
-| Autenticação JWT      | `@nestjs/authentication` no `AppModule`                                    | Toda rota exige login, exceto as `@Public()`                                         |
-| Eventos               | `@nestjs/event-emitter`                                                    | `EventEmitter2` e `@OnEvent()`                                                       |
-| Prefixo `/api`        | `src/main.ts`                                                              | Todas as rotas da API ficam em `/api`                                                |
-| Front em produção     | `ServeStaticModule` no `AppModule`                                         | Com `NODE_ENV=production`, o Nest serve `build/client`                               |
-| Front                 | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/` |
+| Peça                  | Onde                                                                       | Como usar                                                                              |
+| --------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Variáveis de ambiente | `src/config/env.ts` (Zod)                                                  | Importe `env` em vez de usar `process.env`; nova variável entra no schema              |
+| Banco                 | `src/config/mikro-orm.config.ts`                                           | Arquivos `*.entity.ts` em `src/` são carregados sozinhos                               |
+| Migrations e seeds    | `database/`                                                                | Mudou uma entidade, rode `db:migration:create`                                         |
+| Validação             | `StandardSchemaValidationPipe` global                                      | Schemas Zod nas rotas: `@Body({ schema })`, `@Param('id', { schema })`                 |
+| Autenticação JWT      | `@nestjs/authentication` no `AppModule`                                    | Toda rota exige login, exceto as `@Public()`                                           |
+| Eventos               | `@nestjs/event-emitter`                                                    | `EventEmitter2` e `@OnEvent()`                                                         |
+| Documentação da API   | `src/config/swagger.ts`                                                    | Swagger em `/api/docs` fora de produção; os schemas Zod das rotas viram a documentação |
+| Prefixo `/api`        | `src/main.ts`                                                              | Todas as rotas da API ficam em `/api`                                                  |
+| Front em produção     | `ServeStaticModule` no `AppModule`                                         | Com `NODE_ENV=production`, o Nest serve `build/client`                                 |
+| Front                 | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/`   |
 
 Depois de gerar uma migration, deixe o SQL legível, como em `database/migrations/Migration20261128191212.ts`: palavras-chave em maiúsculo, um comando por `addSql` e quebrado em linhas. Confira com `docker compose exec app npx mikro-orm migration:check`.
 
@@ -100,7 +102,9 @@ O `npm run db:seed` cria o setor **TI** e o primeiro administrador, com `SEED_AD
 | `PATCH /api/usuarios/:id/desativar` | Admin       | Exclusão lógica; o usuário perde o acesso na hora |
 | `PATCH /api/usuarios/:id/reativar`  | Admin       | Libera o acesso de novo                           |
 
-O token vai no cabeçalho `Authorization: Bearer <token>`.
+O token vai no cabeçalho `Authorization: Bearer <token>`. No Swagger (`/api/docs`), faça o login, copie o `accessToken` e cole em **Authorize**.
+
+No controller de um módulo novo, coloque `@ApiTags('nome-do-modulo')` para agrupar as rotas no Swagger.
 
 Para proteger as rotas de um módulo novo:
 
