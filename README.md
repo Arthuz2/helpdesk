@@ -81,4 +81,49 @@ O `dev:container` é o comando que o container roda no `APP_ENV=dev`; não preci
 | Front em produção     | `ServeStaticModule` no `AppModule`                                         | Com `NODE_ENV=production`, o Nest serve `build/client`                               |
 | Front                 | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/` |
 
+Depois de gerar uma migration, deixe o SQL legível, como em `database/migrations/Migration20261128191212.ts`: palavras-chave em maiúsculo, um comando por `addSql` e quebrado em linhas. Confira com `docker compose exec app npx mikro-orm migration:check`.
+
 Entidades usam os decorators de `@mikro-orm/decorators/legacy`. Declare o tipo em cada `@Property({ type: ... })` e use `Rel<>` em relações que formam ciclo de import.
+
+## Autenticação e usuários
+
+O `npm run db:seed` cria o setor **TI** e o primeiro administrador, com `SEED_ADMIN_EMAIL` e `SEED_ADMIN_SENHA` do `.env` (padrão `admin@helpdesk.local` / `admin123`).
+
+| Rota                                | Quem acessa | O que faz                                         |
+| ----------------------------------- | ----------- | ------------------------------------------------- |
+| `POST /api/auth/login`              | Qualquer um | Recebe `email` e `senha`, devolve o `accessToken` |
+| `GET /api/auth/me`                  | Logado      | Usuário do token                                  |
+| `POST /api/usuarios`                | Admin       | Cria usuário                                      |
+| `GET /api/usuarios`                 | Admin       | Lista usuários                                    |
+| `GET /api/usuarios/:id`             | Admin       | Busca usuário                                     |
+| `PATCH /api/usuarios/:id`           | Admin       | Edita os campos enviados                          |
+| `PATCH /api/usuarios/:id/desativar` | Admin       | Exclusão lógica; o usuário perde o acesso na hora |
+| `PATCH /api/usuarios/:id/reativar`  | Admin       | Libera o acesso de novo                           |
+
+O token vai no cabeçalho `Authorization: Bearer <token>`.
+
+Para proteger as rotas de um módulo novo:
+
+```ts
+import { Public } from '@nestjs/authentication';
+import { Papel } from '../comum/papel.enum.js';
+import { Perfis } from '../comum/perfis.decorator.js';
+import { UsuarioLogado } from '../comum/usuario-logado.decorator.js';
+
+@Controller('chamados')
+export class ChamadosController {
+  @Get('fila')
+  @Perfis(Papel.TECNICO, Papel.ADMIN)
+  listarFilaAction() {}
+
+  @Post()
+  abrirChamadoAction(@UsuarioLogado() usuario: Usuario) {}
+}
+```
+
+- Sem nada: qualquer usuário logado acessa.
+- `@Perfis(...)`: só os perfis listados (403 para os outros).
+- `@Public()`: não exige login.
+- `@UsuarioLogado()`: injeta o usuário do token.
+
+Precisa de dados de usuário em outro módulo? Importe o `UsuariosModule` e use o `UsuariosService`, sem acessar o repository de `Usuario` direto.
