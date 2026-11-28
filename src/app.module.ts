@@ -29,7 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           key: config.getOrThrow<string>('JWT_SECRET'),
           issuer: 'helpdesk',
           audience: 'helpdesk',
-          ttl: config.get<string>('JWT_TTL', '8h') as Duration,
+          ttl: config.get<Duration>('JWT_TTL', '8h'),
         },
         refreshToken: false,
       }),
