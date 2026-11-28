@@ -1,19 +1,16 @@
-import { existsSync } from 'node:fs';
 import { ReflectMetadataProvider } from '@mikro-orm/decorators/legacy';
 import { Migrator } from '@mikro-orm/migrations';
 import { defineConfig } from '@mikro-orm/mysql';
 import { SeedManager } from '@mikro-orm/seeder';
-
-if (existsSync('.env')) {
-  process.loadEnvFile();
-}
+import { env } from './env.js';
 
 export default defineConfig({
-  host: process.env.DB_HOST ?? 'localhost',
-  port: Number(process.env.DB_PORT ?? 3307),
-  user: process.env.DB_USER ?? 'helpdesk',
-  password: process.env.DB_PASSWORD ?? 'helpdesk',
-  dbName: process.env.DB_NAME ?? 'helpdesk',
+  host: env.DB_HOST,
+  port: env.DB_PORT,
+  user: env.DB_USER,
+  password: env.DB_PASSWORD,
+  dbName: env.DB_NAME,
+  debug: env.DB_DEBUG,
   entities: ['dist/**/*.entity.js'],
   entitiesTs: ['src/**/*.entity.ts'],
   discovery: { warnWhenNoEntities: false },
@@ -28,5 +25,4 @@ export default defineConfig({
     defaultSeeder: 'DatabaseSeeder',
     glob: '!(*.d).{js,ts}',
   },
-  debug: process.env.DB_DEBUG === 'true',
 });

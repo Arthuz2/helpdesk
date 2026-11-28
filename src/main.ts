@@ -7,6 +7,6 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.setGlobalPrefix('api', { exclude: ['/'] });
   app.enableCors({ origin: process.env.CLIENT_URL ?? 'http://localhost:5173' });
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(3000);
 }
 await bootstrap();

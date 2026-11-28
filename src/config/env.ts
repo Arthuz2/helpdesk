@@ -1,0 +1,30 @@
+import { existsSync } from 'node:fs';
+import { z } from 'zod';
+
+if (existsSync('.env')) {
+  process.loadEnvFile();
+}
+
+const duracao = z.templateLiteral([z.number(), z.enum(['ms', 's', 'm', 'h', 'd', 'w'])]);
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+
+  DB_HOST: z.string().min(1),
+  DB_PORT: z.coerce.number().int().positive(),
+  DB_USER: z.string().min(1),
+  DB_PASSWORD: z.string().min(1),
+  DB_NAME: z.string().min(1),
+  DB_DEBUG: z.stringbool().default(false),
+
+  JWT_SECRET: z.string().min(32),
+  JWT_TTL: duracao.default('8h'),
+});
+
+const resultado = envSchema.safeParse(process.env);
+
+if (!resultado.success) {
+  throw new Error(`Variáveis de ambiente inválidas:\n${z.prettifyError(resultado.error)}`);
+}
+
+export const env = resultado.data;
