@@ -1,7 +1,9 @@
+import { resolve } from 'node:path';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { Module } from '@nestjs/common';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ServeStaticModule } from '@nestjs/serve-static';
 import { env } from './config/env.js';
 import mikroOrmConfig from './config/mikro-orm.config.js';
 
@@ -18,6 +20,14 @@ import mikroOrmConfig from './config/mikro-orm.config.js';
       refreshToken: false,
     }),
     EventEmitterModule.forRoot(),
+    ...(env.NODE_ENV === 'production'
+      ? [
+          ServeStaticModule.forRoot({
+            rootPath: resolve('build/client'),
+            exclude: ['/api/{*path}'],
+          }),
+        ]
+      : []),
   ],
 })
 export class AppModule {}
