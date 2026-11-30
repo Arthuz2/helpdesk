@@ -1,8 +1,8 @@
-# Help Desk
+# DeskPulse
 
 Monólito com back-end em **NestJS 12 + MikroORM (MySQL)** e front-end em **React (Vite)** na pasta `client/`.
 
-A documentação do projeto e os padrões de código estão no Notion: **Help Desk — Documentação do Projeto** e **Padrões de Projeto**.
+A documentação do projeto e os padrões de código estão no Notion: **DeskPulse — Documentação do Projeto** e **Padrões de Projeto**.
 
 ## Pré-requisitos
 
@@ -90,15 +90,18 @@ Entidades usam os decorators de `@mikro-orm/decorators/legacy`. Declare o tipo e
 
 ## Bibliotecas do front
 
-| Biblioteca                         | Para que serve                                           | Documentação                               |
-| ---------------------------------- | -------------------------------------------------------- | ------------------------------------------ |
-| `@mantine/core` e `@mantine/hooks` | Componentes prontos: botão, campo, tabela, modal, layout | https://mantine.dev                        |
-| `@mantine/form`                    | Formulários, validados com Zod pelo `schemaResolver`     | https://mantine.dev/form/use-form          |
-| `@mantine/notifications`           | Avisos na tela, com `notifications.show()`               | https://mantine.dev/x/notifications        |
-| `@mantine/charts` (usa `recharts`) | Gráficos do dashboard                                    | https://mantine.dev/charts/getting-started |
-| `@tabler/icons-react`              | Ícones                                                   | https://tabler.io/icons                    |
-| `@tanstack/react-query`            | Buscar, salvar e atualizar dados da API                  | https://tanstack.com/query                 |
-| `date-fns`                         | Ler e formatar datas                                     | https://date-fns.org                       |
+| Biblioteca                         | Para que serve                                                               | Documentação                               |
+| ---------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------ |
+| `@mantine/core` e `@mantine/hooks` | Componentes prontos: botão, campo, tabela, modal, layout                     | https://mantine.dev                        |
+| `@mantine/form`                    | Formulários, validados com Zod pelo `schemaResolver`                         | https://mantine.dev/form/use-form          |
+| `@mantine/notifications`           | Avisos na tela, com `notifications.show()`                                   | https://mantine.dev/x/notifications        |
+| `@mantine/charts` (usa `recharts`) | Gráficos do dashboard                                                        | https://mantine.dev/charts/getting-started |
+| `@tabler/icons-react`              | Ícones                                                                       | https://tabler.io/icons                    |
+| `@tanstack/react-query`            | Buscar, salvar e atualizar dados da API                                      | https://tanstack.com/query                 |
+| `date-fns`                         | Ler e formatar datas                                                         | https://date-fns.org                       |
+| `@fontsource-variable/*`           | Fontes: Inter (texto), Plus Jakarta Sans (títulos), JetBrains Mono (códigos) | https://fontsource.org                     |
+
+O visual segue o protótipo DeskPulse, com tema claro e escuro: ele começa no tema do sistema e, para trocar, use `useMantineColorScheme()`. Teste as telas nos dois. Cores, cantos e fontes ficam em `client/tema.ts`: a cor principal é `roxo`, uma cor própria, e os fundos do tema escuro são os tons de `dark`. Use os componentes e as cores do tema em vez de escrever cores em hexadecimal nas telas.
 
 Datas da API são lidas com `parseISO` e formatadas com `format`, do `date-fns`. Textos como "há 2 horas" usam o locale `ptBR`. Campos de data usam `<TextInput type="date" />`.
 

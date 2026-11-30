@@ -5,7 +5,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Title>Help Desk</Title>} />
+        <Route path="/" element={<Title>DeskPulse</Title>} />
       </Routes>
     </BrowserRouter>
   );
