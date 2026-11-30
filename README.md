@@ -101,8 +101,6 @@ Entidades usam os decorators de `@mikro-orm/decorators/legacy`. Declare o tipo e
 | `date-fns`                         | Ler e formatar datas                                                         | https://date-fns.org                       |
 | `@fontsource-variable/*`           | Fontes: Inter (texto), Plus Jakarta Sans (títulos), JetBrains Mono (códigos) | https://fontsource.org                     |
 
-O visual segue o protótipo DeskPulse, com tema claro e escuro: ele começa no tema do sistema e, para trocar, use `useMantineColorScheme()`. Teste as telas nos dois. Cores, cantos e fontes ficam em `client/tema.ts`: a cor principal é `roxo`, uma cor própria, e os fundos do tema escuro são os tons de `dark`. Use os componentes e as cores do tema em vez de escrever cores em hexadecimal nas telas.
-
 Datas da API são lidas com `parseISO` e formatadas com `format`, do `date-fns`. Textos como "há 2 horas" usam o locale `ptBR`. Campos de data usam `<TextInput type="date" />`.
 
 ## Autenticação e usuários
