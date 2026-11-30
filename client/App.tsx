@@ -1,10 +1,11 @@
+import { Title } from '@mantine/core';
 import { BrowserRouter, Route, Routes } from 'react-router';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<h1>Help Desk</h1>} />
+        <Route path="/" element={<Title>Help Desk</Title>} />
       </Routes>
     </BrowserRouter>
   );
