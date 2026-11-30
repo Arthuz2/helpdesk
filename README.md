@@ -77,7 +77,6 @@ O `dev:container` é o comando que o container roda no `APP_ENV=dev`; não preci
 | Migrations e seeds    | `database/`                                                                | Mudou uma entidade, rode `db:migration:create`                                         |
 | Validação             | `StandardSchemaValidationPipe` global                                      | Schemas Zod nas rotas: `@Body({ schema })`, `@Param('id', { schema })`                 |
 | Autenticação JWT      | `@nestjs/authentication` no `AppModule`                                    | Toda rota exige login, exceto as `@Public()`                                           |
-| Eventos               | `@nestjs/event-emitter`                                                    | `EventEmitter2` e `@OnEvent()`                                                         |
 | Documentação da API   | `src/config/swagger.ts`                                                    | Swagger em `/api/docs` fora de produção; os schemas Zod das rotas viram a documentação |
 | Prefixo `/api`        | `src/main.ts`                                                              | Todas as rotas da API ficam em `/api`                                                  |
 | Front em produção     | `ServeStaticModule` no `AppModule`                                         | Com `NODE_ENV=production`, o Nest serve `build/client`                                 |
