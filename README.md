@@ -2,7 +2,7 @@
 
 Monólito com back-end em **NestJS 12 + MikroORM (MySQL)** e front-end em **React (Vite)** na pasta `client/`.
 
-A documentação do projeto e os padrões de código estão no Notion: **Help Desk — Documentação do Projeto** e **Padrões de Projeto**.
+A documentação do projeto e os padrões de código estão no Notion: **DeskPulse — Documentação do Projeto** e **Padrões de Projeto**.
 
 ## Pré-requisitos
 
