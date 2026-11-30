@@ -81,10 +81,26 @@ O `dev:container` é o comando que o container roda no `APP_ENV=dev`; não preci
 | Prefixo `/api`        | `src/main.ts`                                                              | Todas as rotas da API ficam em `/api`                                                  |
 | Front em produção     | `ServeStaticModule` no `AppModule`                                         | Com `NODE_ENV=production`, o Nest serve `build/client`                                 |
 | Front                 | `client/` só com código; `vite.config.ts` e `tsconfig.client.json` na raiz | `api/cliente.ts` é o axios com o token; pastas `paginas/`, `componentes/` e `hooks/`   |
+| Visual do front       | Mantine em `client/main.tsx`, tema em `client/tema.ts`                     | Importe os componentes de `@mantine/core`                                              |
+| Dados do front        | TanStack Query, configurado em `client/api/queryClient.ts`                 | `useQuery` para buscar e `useMutation` para salvar, dentro de `client/hooks/`          |
 
 Depois de gerar uma migration, deixe o SQL legível, como em `database/migrations/Migration20261128191212.ts`: palavras-chave em maiúsculo, um comando por `addSql` e quebrado em linhas. Confira com `docker compose exec app npx mikro-orm migration:check`.
 
 Entidades usam os decorators de `@mikro-orm/decorators/legacy`. Declare o tipo em cada `@Property({ type: ... })` e use `Rel<>` em relações que formam ciclo de import.
+
+## Bibliotecas do front
+
+| Biblioteca                         | Para que serve                                           | Documentação                               |
+| ---------------------------------- | -------------------------------------------------------- | ------------------------------------------ |
+| `@mantine/core` e `@mantine/hooks` | Componentes prontos: botão, campo, tabela, modal, layout | https://mantine.dev                        |
+| `@mantine/form`                    | Formulários, validados com Zod pelo `schemaResolver`     | https://mantine.dev/form/use-form          |
+| `@mantine/notifications`           | Avisos na tela, com `notifications.show()`               | https://mantine.dev/x/notifications        |
+| `@mantine/charts` (usa `recharts`) | Gráficos do dashboard                                    | https://mantine.dev/charts/getting-started |
+| `@tabler/icons-react`              | Ícones                                                   | https://tabler.io/icons                    |
+| `@tanstack/react-query`            | Buscar, salvar e atualizar dados da API                  | https://tanstack.com/query                 |
+| `date-fns`                         | Ler e formatar datas                                     | https://date-fns.org                       |
+
+Datas da API são lidas com `parseISO` e formatadas com `format`, do `date-fns`. Textos como "há 2 horas" usam o locale `ptBR`. Campos de data usam `<TextInput type="date" />`.
 
 ## Autenticação e usuários
 
