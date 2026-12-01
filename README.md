@@ -52,6 +52,20 @@ Não rode `npx nest start --watch` na máquina ao mesmo tempo que o Docker com `
 
 Em produção, `DB_PASSWORD`, `DB_ROOT_PASSWORD` e `JWT_SECRET` precisam ter valores de verdade.
 
+## Deploy
+
+O site fica em https://deskpulse.porsino.dev, numa VPS com Coolify. A cada merge na `stable`, o workflow `.github/workflows/publicar-imagem.yml` gera a imagem de produção e publica em `ghcr.io/arthuz2/helpdesk`. A VPS só baixa a imagem, sem fazer build, e o redeploy é feito no painel do Coolify.
+
+| Configuração no Coolify | Valor                                                                                                                       |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Imagem                  | `ghcr.io/arthuz2/helpdesk:latest`                                                                                           |
+| Porta                   | `3000`                                                                                                                      |
+| Health check            | `GET /`                                                                                                                     |
+| Banco                   | MySQL 8.4, em um recurso separado e sem porta pública                                                                       |
+| Variáveis               | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `JWT_TTL`, `SEED_ADMIN_EMAIL` e `SEED_ADMIN_SENHA` |
+
+A imagem já define `NODE_ENV=production` e aplica as migrations ao subir. Cada publicação também ganha uma tag com o commit (`sha-...`), para voltar a uma versão anterior. O banco não volta junto.
+
 ## Scripts
 
 | Script                        | O que faz                                                      |
