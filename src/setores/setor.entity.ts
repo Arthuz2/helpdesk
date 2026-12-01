@@ -1,8 +1,11 @@
-import type { Opt } from '@mikro-orm/core';
+import { EntityRepositoryType, type Opt } from '@mikro-orm/core';
 import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
+import { SetorRepository } from './setor.repository.js';
 
-@Entity({ tableName: 'setor' })
+@Entity({ tableName: 'setor', repository: () => SetorRepository })
 export class Setor {
+  [EntityRepositoryType]?: SetorRepository;
+
   @PrimaryKey({ type: 'integer' })
   id: number;
 
