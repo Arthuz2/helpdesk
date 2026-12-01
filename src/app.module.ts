@@ -4,6 +4,7 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { Module } from '@nestjs/common';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { AuthModule } from './auth/auth.module.js';
+import { CategoriasModule } from './categorias/categorias.module.js';
 import { Ambiente } from './config/ambiente.enum.js';
 import { env } from './config/env.js';
 import mikroOrmConfig from './config/mikro-orm.config.js';
@@ -21,6 +22,7 @@ import mikroOrmConfig from './config/mikro-orm.config.js';
       refreshToken: false,
     }),
     AuthModule,
+    CategoriasModule,
     ...(env.NODE_ENV === Ambiente.PRODUCAO
       ? [
           ServeStaticModule.forRoot({
