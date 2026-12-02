@@ -67,3 +67,10 @@ export interface DetalheDoChamado {
 export interface ChamadoNaFila extends Chamado {
   solicitante: Pessoa;
 }
+
+export interface ResultadoDaPesquisa {
+  itens: ChamadoCompleto[];
+  total: number;
+  pagina: number;
+  porPagina: number;
+}

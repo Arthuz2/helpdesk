@@ -1,4 +1,11 @@
-import type { Chamado, ChamadoNaFila, DetalheDoChamado, Prioridade } from '../dominio/chamado';
+import type {
+  Chamado,
+  ChamadoNaFila,
+  DetalheDoChamado,
+  Prioridade,
+  ResultadoDaPesquisa,
+  StatusChamado,
+} from '../dominio/chamado';
 import { api } from './cliente';
 
 export interface DadosAbrirChamado {
@@ -60,5 +67,22 @@ export async function confirmarSolucao(id: number) {
 
 export async function reabrirChamado(id: number, comentario: string) {
   const { data } = await api.patch<Chamado>(`/chamados/${id}/reabrir`, { comentario });
+  return data;
+}
+
+export interface FiltrosDaPesquisa {
+  texto?: string;
+  status?: StatusChamado;
+  prioridade?: Prioridade;
+  categoriaId?: number;
+  setorId?: number;
+  tecnicoId?: number;
+  abertoDe?: string;
+  abertoAte?: string;
+  pagina?: number;
+}
+
+export async function pesquisarChamados(filtros: FiltrosDaPesquisa) {
+  const { data } = await api.get<ResultadoDaPesquisa>('/chamados', { params: filtros });
   return data;
 }
