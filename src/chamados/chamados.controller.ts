@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { idSchema } from '../comum/id.schema.js';
 import { Papel } from '../comum/papel.enum.js';
@@ -11,6 +11,7 @@ import {
   type EncaminharChamadoDto,
   encaminharChamadoSchema,
 } from './dto/encaminhar-chamado.dto.js';
+import { type FiltrarChamadosDto, filtrarChamadosSchema } from './dto/filtrar-chamados.dto.js';
 import { type ReabrirChamadoDto, reabrirChamadoSchema } from './dto/reabrir-chamado.dto.js';
 import { type ResolverChamadoDto, resolverChamadoSchema } from './dto/resolver-chamado.dto.js';
 
@@ -28,6 +29,15 @@ export class ChamadosController {
     usuario: Usuario,
   ) {
     return this.chamadosService.abrir(dados, usuario);
+  }
+
+  @Get()
+  @Perfis(Papel.TECNICO, Papel.ADMIN)
+  pesquisarChamadosAction(
+    @Query({ schema: filtrarChamadosSchema })
+    filtros: FiltrarChamadosDto,
+  ) {
+    return this.chamadosService.pesquisar(filtros);
   }
 
   @Get('meus')
