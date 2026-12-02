@@ -1,13 +1,17 @@
-import type { Opt } from '@mikro-orm/core';
+import { EntityRepositoryType, type Opt, OptionalProps } from '@mikro-orm/core';
 import { Entity, Enum, ManyToOne, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 import { Categoria } from '../categorias/categoria.entity.js';
 import { Tecnico } from '../usuarios/tecnico.entity.js';
 import { Usuario } from '../usuarios/usuario.entity.js';
+import { ChamadoRepository } from './chamado.repository.js';
 import { Prioridade } from './prioridade.enum.js';
 import { StatusChamado, TRANSICOES, TransicaoInvalidaError } from './status-chamado.js';
 
-@Entity({ tableName: 'chamado' })
+@Entity({ tableName: 'chamado', repository: () => ChamadoRepository })
 export class Chamado {
+  [EntityRepositoryType]?: ChamadoRepository;
+  [OptionalProps]?: 'status';
+
   @PrimaryKey({ type: 'integer' })
   id: number;
 
