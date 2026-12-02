@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { CategoriasModule } from './categorias/categorias.module.js';
 import { ChamadosModule } from './chamados/chamados.module.js';
 import { Ambiente } from './config/ambiente.enum.js';
+import { DashboardModule } from './dashboard/dashboard.module.js';
 import { env } from './config/env.js';
 import mikroOrmConfig from './config/mikro-orm.config.js';
 
@@ -25,6 +26,7 @@ import mikroOrmConfig from './config/mikro-orm.config.js';
     AuthModule,
     CategoriasModule,
     ChamadosModule,
+    DashboardModule,
     ...(env.NODE_ENV === Ambiente.PRODUCAO
       ? [
           ServeStaticModule.forRoot({

@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { CategoriasService } from '../categorias/categorias.service.js';
 import { Papel } from '../comum/papel.enum.js';
-import { intervaloDoPeriodo } from '../comum/periodo.js';
+import { diaNoFuso, diasEntre, intervaloDoPeriodo, type Periodo } from '../comum/periodo.js';
 import type { Usuario } from '../usuarios/usuario.entity.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import type { Chamado } from './chamado.entity.js';
@@ -96,6 +96,30 @@ export class ChamadosService {
     });
 
     return { itens, total, pagina: filtros.pagina, porPagina: CHAMADOS_POR_PAGINA };
+  }
+
+  async indicadores(periodo: Periodo) {
+    const [porStatus, porSetor, porCategoria, porTecnico, dias, tempoMedioEmHoras] =
+      await Promise.all([
+        this.chamados.contarPorStatus(periodo),
+        this.chamados.contarPorSetor(periodo),
+        this.chamados.contarPorCategoria(periodo),
+        this.chamados.contarPorTecnico(periodo),
+        this.chamados.contarPorDia(periodo),
+        this.chamados.tempoMedioEmHoras(periodo),
+      ]);
+
+    const total = Object.values(porStatus).reduce((soma, valor) => soma + valor, 0);
+
+    return {
+      total,
+      porStatus,
+      porSetor,
+      porCategoria,
+      porTecnico,
+      porDia: this.preencherDias(dias, periodo),
+      tempoMedioEmHoras,
+    };
   }
 
   listarFila() {
@@ -221,6 +245,18 @@ export class ChamadosService {
     );
 
     return { chamado, historico };
+  }
+
+  private preencherDias(dias: { dia: string; total: number }[], periodo: Periodo) {
+    const de = periodo.de ?? dias[0]?.dia;
+    const ate = periodo.ate ?? (periodo.de ? diaNoFuso(new Date()) : dias.at(-1)?.dia);
+    if (!de || !ate || de > ate) {
+      return dias;
+    }
+
+    const totalDoDia = new Map(dias.map(({ dia, total }) => [dia, total]));
+
+    return diasEntre(de, ate).map((dia) => ({ dia, total: totalDoDia.get(dia) ?? 0 }));
   }
 
   private async buscarChamadoDoSolicitante(id: number, usuario: Usuario) {
