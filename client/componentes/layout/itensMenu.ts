@@ -37,7 +37,6 @@ const SECOES: SecaoMenu[] = [
         caminho: CAMINHOS.dashboard,
         icone: IconLayoutDashboard,
         perfis: ADMIN,
-        emConstrucao: true,
       },
     ],
   },
