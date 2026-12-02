@@ -1,0 +1,14 @@
+.cartao {
+  display: block;
+  background-color: var(--fundo-cartao);
+  color: inherit;
+  text-decoration: none;
+
+  &[data-clicavel]:hover {
+    border-color: var(--mantine-primary-color-filled);
+  }
+}
+
+.grafico {
+  background-color: var(--fundo-cartao);
+}

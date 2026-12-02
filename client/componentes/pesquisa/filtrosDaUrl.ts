@@ -34,11 +34,11 @@ export function lerFiltros(parametros: URLSearchParams): FiltrosDaPesquisa {
   };
 }
 
-export function paraParametros(filtros: FiltrosDaPesquisa) {
+export function paraParametros(filtros: object) {
   const parametros = new URLSearchParams();
 
   for (const [chave, valor] of Object.entries(filtros)) {
-    if (valor !== undefined && valor !== '') {
+    if ((typeof valor === 'string' && valor !== '') || typeof valor === 'number') {
       parametros.set(chave, String(valor));
     }
   }

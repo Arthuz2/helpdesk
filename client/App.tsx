@@ -5,7 +5,7 @@ import { RotaProtegida } from './componentes/layout/RotaProtegida';
 import { AbrirChamado } from './paginas/AbrirChamado';
 import { Categorias } from './paginas/Categorias';
 import { Chamado } from './paginas/Chamado';
-import { EmBreve } from './paginas/EmBreve';
+import { Dashboard } from './paginas/Dashboard';
 import { Fila } from './paginas/Fila';
 import { Login } from './paginas/Login';
 import { Pesquisa } from './paginas/Pesquisa';
@@ -34,7 +34,7 @@ export default function App() {
             </Route>
 
             <Route element={<RotaProtegida perfis={['ADMIN']} />}>
-              <Route path={CAMINHOS.dashboard} element={<EmBreve titulo="Dashboard" />} />
+              <Route path={CAMINHOS.dashboard} element={<Dashboard />} />
               <Route path={CAMINHOS.usuarios} element={<Usuarios />} />
               <Route path={CAMINHOS.setores} element={<Setores />} />
               <Route path={CAMINHOS.categorias} element={<Categorias />} />
