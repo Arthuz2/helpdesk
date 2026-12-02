@@ -1,3 +1,30 @@
+:root {
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 body {
   margin: 0;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.surgir {
+  animation: surgir 420ms var(--curva-suave) both;
+  animation-delay: calc(min(var(--ordem, 0), 12) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
