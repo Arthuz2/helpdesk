@@ -13,8 +13,8 @@
           "nullable": false,
           "unique": false,
           "length": null,
-          "precision": 3,
-          "scale": 0,
+          "precision": null,
+          "scale": null,
           "default": "true",
           "comment": null,
           "collation": null,
@@ -80,6 +80,75 @@
       "comment": null
     },
     {
+      "name": "tecnico",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "unsigned": true,
+          "autoincrement": true,
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "int",
+          "unsigned": true,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": true,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        }
+      },
+      "indexes": [
+        {
+          "columnNames": ["id"],
+          "composite": false,
+          "constraint": true,
+          "keyName": "PRIMARY",
+          "primary": true,
+          "unique": true
+        },
+        {
+          "columnNames": ["usuario_id"],
+          "composite": false,
+          "constraint": true,
+          "keyName": "tecnico_usuario_id_unique",
+          "primary": false,
+          "unique": true
+        }
+      ],
+      "checks": [],
+      "triggers": [],
+      "foreignKeys": {
+        "tecnico_usuario_id_foreign": {
+          "columnNames": ["usuario_id"],
+          "constraintName": "tecnico_usuario_id_foreign",
+          "localTableName": "tecnico",
+          "referencedColumnNames": ["id"],
+          "referencedTableName": "usuario"
+        }
+      },
+      "comment": null
+    },
+    {
       "name": "usuario",
       "columns": {
         "ativo": {
@@ -91,8 +160,8 @@
           "nullable": false,
           "unique": false,
           "length": null,
-          "precision": 3,
-          "scale": 0,
+          "precision": null,
+          "scale": null,
           "default": "true",
           "comment": null,
           "collation": null,
