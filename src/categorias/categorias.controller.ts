@@ -4,7 +4,10 @@ import { idSchema } from '../comum/id.schema.js';
 import { Papel } from '../comum/papel.enum.js';
 import { Perfis } from '../comum/perfis.decorator.js';
 import { CategoriasService } from './categorias.service.js';
-import { type AtualizarCategoriaDto, atualizarCategoriaSchema } from './dto/atualizar-categoria.dto.js';
+import {
+  type AtualizarCategoriaDto,
+  atualizarCategoriaSchema,
+} from './dto/atualizar-categoria.dto.js';
 import { type CriarCategoriaDto, criarCategoriaSchema } from './dto/criar-categoria.dto.js';
 
 @ApiTags('categorias')
