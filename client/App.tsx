@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { CAMINHOS } from './nucleo/caminhos';
 import { Layout } from './componentes/layout/Layout';
 import { RotaProtegida } from './componentes/layout/RotaProtegida';
+import { AbrirChamado } from './paginas/AbrirChamado';
 import { Categorias } from './paginas/Categorias';
 import { EmBreve } from './paginas/EmBreve';
 import { Login } from './paginas/Login';
@@ -19,7 +20,7 @@ export default function App() {
         <Route element={<RotaProtegida />}>
           <Route element={<Layout />}>
             <Route index element={<PaginaInicial />} />
-            <Route path={CAMINHOS.abrirChamado} element={<EmBreve titulo="Abrir chamado" />} />
+            <Route path={CAMINHOS.abrirChamado} element={<AbrirChamado />} />
             <Route path={CAMINHOS.meusChamados} element={<EmBreve titulo="Meus chamados" />} />
             <Route path="/chamados/:id" element={<EmBreve titulo="Chamado" />} />
 
