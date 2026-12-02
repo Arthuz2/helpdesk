@@ -1,0 +1,49 @@
+.pagina {
+  display: grid;
+  min-height: 100dvh;
+
+  @media (min-width: 62em) {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.vitrine {
+  @media (max-width: 61.99em) {
+    display: none;
+  }
+}
+
+.acesso {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md);
+}
+
+.formulario {
+  width: 100%;
+  max-width: 400px;
+}
+
+.tremer {
+  animation: tremer 360ms ease;
+}
+
+@keyframes tremer {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+
+.seta {
+  transition: translate 220ms var(--curva-suave);
+
+  button:hover & {
+    translate: 4px 0;
+  }
+}

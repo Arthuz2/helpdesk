@@ -1,11 +1,40 @@
-import { Title } from '@mantine/core';
 import { BrowserRouter, Route, Routes } from 'react-router';
+import { CAMINHOS } from './nucleo/caminhos';
+import { Layout } from './componentes/layout/Layout';
+import { RotaProtegida } from './componentes/layout/RotaProtegida';
+import { EmBreve } from './paginas/EmBreve';
+import { Login } from './paginas/Login';
+import { NaoEncontrada } from './paginas/NaoEncontrada';
+import { PaginaInicial } from './paginas/PaginaInicial';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Title>DeskPulse</Title>} />
+        <Route path={CAMINHOS.login} element={<Login />} />
+
+        <Route element={<RotaProtegida />}>
+          <Route element={<Layout />}>
+            <Route index element={<PaginaInicial />} />
+            <Route path={CAMINHOS.abrirChamado} element={<EmBreve titulo="Abrir chamado" />} />
+            <Route path={CAMINHOS.meusChamados} element={<EmBreve titulo="Meus chamados" />} />
+            <Route path="/chamados/:id" element={<EmBreve titulo="Chamado" />} />
+
+            <Route element={<RotaProtegida perfis={['TECNICO', 'ADMIN']} />}>
+              <Route path={CAMINHOS.fila} element={<EmBreve titulo="Fila de chamados" />} />
+              <Route path={CAMINHOS.pesquisa} element={<EmBreve titulo="Pesquisa" />} />
+            </Route>
+
+            <Route element={<RotaProtegida perfis={['ADMIN']} />}>
+              <Route path={CAMINHOS.dashboard} element={<EmBreve titulo="Dashboard" />} />
+              <Route path={CAMINHOS.usuarios} element={<EmBreve titulo="Usuários" />} />
+              <Route path={CAMINHOS.setores} element={<EmBreve titulo="Setores" />} />
+              <Route path={CAMINHOS.categorias} element={<EmBreve titulo="Categorias" />} />
+            </Route>
+
+            <Route path="*" element={<NaoEncontrada />} />
+          </Route>
+        </Route>
       </Routes>
     </BrowserRouter>
   );

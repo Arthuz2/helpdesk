@@ -1,0 +1,78 @@
+.navegacao {
+  border-color: var(--borda-suave);
+  transition:
+    width 260ms var(--curva-suave),
+    transform 200ms ease;
+}
+
+.topo {
+  border-color: var(--borda-suave);
+  background-color: color-mix(in srgb, var(--mantine-color-body) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.principal {
+  transition: padding-inline-start 260ms var(--curva-suave);
+  background-image: radial-gradient(
+    60rem 24rem at 80% -8rem,
+    color-mix(in srgb, var(--mantine-primary-color-filled) 12%, transparent),
+    transparent
+  );
+}
+
+.item {
+  height: 42px;
+  margin-bottom: 2px;
+  border-radius: var(--mantine-radius-md);
+  background-color: transparent;
+
+  &:hover:not([data-active]) {
+    background-color: color-mix(in srgb, var(--mantine-color-text) 6%, transparent);
+  }
+
+  &:hover .icone {
+    scale: 1.12;
+  }
+
+  &[data-active] {
+    color: var(--texto-sobre-roxo);
+    font-weight: 600;
+
+    &,
+    &:hover {
+      background-color: var(--mantine-primary-color-filled);
+    }
+  }
+
+  &[data-em-construcao]:not([data-active]) {
+    color: var(--mantine-color-dimmed);
+  }
+}
+
+.icone {
+  display: grid;
+  transition: scale 220ms var(--curva-suave);
+}
+
+.recolhido .item {
+  justify-content: center;
+
+  & :global(.mantine-NavLink-section) {
+    margin: 0;
+  }
+
+  & :global(.mantine-NavLink-body) {
+    display: none;
+  }
+}
+
+.conta {
+  padding: 4px 8px 4px 4px;
+  border-radius: 100px;
+  transition: background-color 180ms ease;
+
+  &:hover,
+  &[data-expanded] {
+    background-color: color-mix(in srgb, var(--mantine-color-text) 7%, transparent);
+  }
+}
