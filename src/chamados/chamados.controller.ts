@@ -1,5 +1,6 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
+import { idSchema } from '../comum/id.schema.js';
 import { UsuarioLogado } from '../comum/usuario-logado.decorator.js';
 import type { Usuario } from '../usuarios/usuario.entity.js';
 import { ChamadosService } from './chamados.service.js';
@@ -27,5 +28,16 @@ export class ChamadosController {
     usuario: Usuario,
   ) {
     return this.chamadosService.listarMeus(usuario);
+  }
+
+  @Get(':id')
+  buscarChamadoAction(
+    @Param('id', { schema: idSchema })
+    id: number,
+
+    @UsuarioLogado()
+    usuario: Usuario,
+  ) {
+    return this.chamadosService.buscarPorId(id, usuario);
   }
 }
