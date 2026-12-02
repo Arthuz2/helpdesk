@@ -18,7 +18,6 @@ import {
 } from '@tabler/icons-react';
 import { useState } from 'react';
 import type { Setor } from '../../dominio/setor';
-import { surgir } from '../../nucleo/surgir';
 import estilos from './ListaDeSetores.module.css';
 
 interface ListaDeSetoresProps {
@@ -110,52 +109,35 @@ export function ListaDeSetores({ setores, busca, aoEditar, aoMudarSituacao }: Li
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
-            {ordenados.map((setor, ordem) => {
-              const animacao = surgir(ordem);
-
-              return (
-                <Table.Tr
-                  key={setor.id}
-                  style={animacao.style}
-                  className={`${animacao.className} ${estilos.linha}`}
-                >
-                  <Table.Td>
-                    <Nome setor={setor} busca={busca} />
-                  </Table.Td>
-                  <Table.Td>
-                    <Situacao setor={setor} />
-                  </Table.Td>
-                  <Table.Td>
-                    <Acoes setor={setor} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
-                  </Table.Td>
-                </Table.Tr>
-              );
-            })}
+            {ordenados.map((setor) => (
+              <Table.Tr key={setor.id} className={estilos.linha}>
+                <Table.Td>
+                  <Nome setor={setor} busca={busca} />
+                </Table.Td>
+                <Table.Td>
+                  <Situacao setor={setor} />
+                </Table.Td>
+                <Table.Td>
+                  <Acoes setor={setor} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
+                </Table.Td>
+              </Table.Tr>
+            ))}
           </Table.Tbody>
         </Table>
       </Paper>
 
       <Stack hiddenFrom="sm" gap="sm">
-        {ordenados.map((setor, ordem) => {
-          const animacao = surgir(ordem);
-
-          return (
-            <Paper
-              key={setor.id}
-              style={animacao.style}
-              className={`${animacao.className} ${estilos.moldura}`}
-              p="md"
-            >
-              <Group justify="space-between" wrap="nowrap">
-                <Stack gap={6} miw={0}>
-                  <Nome setor={setor} busca={busca} />
-                  <Situacao setor={setor} />
-                </Stack>
-                <Acoes setor={setor} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
-              </Group>
-            </Paper>
-          );
-        })}
+        {ordenados.map((setor) => (
+          <Paper key={setor.id} className={estilos.moldura} p="md">
+            <Group justify="space-between" wrap="nowrap">
+              <Stack gap={6} miw={0}>
+                <Nome setor={setor} busca={busca} />
+                <Situacao setor={setor} />
+              </Stack>
+              <Acoes setor={setor} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
+            </Group>
+          </Paper>
+        ))}
       </Stack>
     </>
   );
