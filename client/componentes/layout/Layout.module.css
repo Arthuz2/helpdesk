@@ -20,23 +20,11 @@
   );
 }
 
-.itens {
-  position: relative;
-}
-
-.indicador {
-  border-radius: var(--mantine-radius-md);
-  background-color: var(--mantine-primary-color-filled);
-}
-
 .item {
-  position: relative;
-  z-index: 1;
   height: 42px;
   margin-bottom: 2px;
   border-radius: var(--mantine-radius-md);
   background-color: transparent;
-  transition: color 180ms ease;
 
   &:hover:not([data-active]) {
     background-color: color-mix(in srgb, var(--mantine-color-text) 6%, transparent);
@@ -52,7 +40,7 @@
 
     &,
     &:hover {
-      background-color: transparent;
+      background-color: var(--mantine-primary-color-filled);
     }
   }
 

@@ -1,5 +1,4 @@
-import { Badge, FloatingIndicator, NavLink, Text, Tooltip } from '@mantine/core';
-import { useState } from 'react';
+import { Badge, NavLink, Text, Tooltip } from '@mantine/core';
 import { Link, useLocation } from 'react-router';
 import type { Papel } from '../../dominio/usuario';
 import { secoesDoPerfil } from './itensMenu';
@@ -13,17 +12,9 @@ interface NavegacaoProps {
 
 export function Navegacao({ papel, recolhida, aoNavegar }: NavegacaoProps) {
   const { pathname } = useLocation();
-  const [raiz, setRaiz] = useState<HTMLDivElement | null>(null);
-  const [itemAtual, setItemAtual] = useState<HTMLElement | null>(null);
 
   return (
-    <div ref={setRaiz} className={estilos.itens}>
-      <FloatingIndicator
-        parent={raiz}
-        target={itemAtual}
-        className={estilos.indicador}
-        transitionDuration={260}
-      />
+    <div>
       {secoesDoPerfil(papel).map((secao) => (
         <div key={secao.titulo} className={recolhida ? estilos.recolhido : undefined}>
           <Text
@@ -47,7 +38,7 @@ export function Navegacao({ papel, recolhida, aoNavegar }: NavegacaoProps) {
                 position="right"
                 disabled={!recolhida}
               >
-                <div ref={atual ? setItemAtual : undefined}>
+                <div>
                   <NavLink
                     component={Link}
                     to={item.caminho}
