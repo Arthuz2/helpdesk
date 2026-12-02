@@ -1,0 +1,14 @@
+.marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--mantine-radius-md);
+  color: var(--texto-sobre-roxo);
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-roxo-5),
+    var(--mantine-primary-color-filled)
+  );
+}

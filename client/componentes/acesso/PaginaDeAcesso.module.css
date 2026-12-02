@@ -1,0 +1,21 @@
+.pagina {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: var(--mantine-spacing-xl);
+  min-height: 100dvh;
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md);
+  background-image: radial-gradient(
+    40rem 26rem at 50% 45%,
+    color-mix(in srgb, var(--mantine-primary-color-filled) 16%, transparent),
+    transparent
+  );
+}
+
+.cartao {
+  align-self: center;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--borda-suave);
+  background-color: var(--fundo-cartao);
+}
