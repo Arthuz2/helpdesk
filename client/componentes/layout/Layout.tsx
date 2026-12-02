@@ -14,9 +14,8 @@ import {
   IconLayoutSidebarLeftExpand,
   IconPlus,
 } from '@tabler/icons-react';
-import { Link, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Outlet, useNavigate } from 'react-router';
 import { CAMINHOS } from '../../nucleo/caminhos';
-import { surgir } from '../../nucleo/surgir';
 import { useSessao } from '../../sessao/useSessao';
 import { BotaoTema } from './BotaoTema';
 import estilos from './Layout.module.css';
@@ -30,7 +29,6 @@ const ROTULO_NOVO_CHAMADO = 'Novo chamado';
 
 export function Layout() {
   const { usuario, sair } = useSessao();
-  const { pathname } = useLocation();
   const navigate = useNavigate();
   const [menuAberto, menu] = useDisclosure();
   const [recolhida, setRecolhida] = useLocalStorage({
@@ -131,9 +129,7 @@ export function Layout() {
       </AppShell.Navbar>
 
       <AppShell.Main className={estilos.principal}>
-        <div key={pathname} {...surgir()}>
-          <Outlet />
-        </div>
+        <Outlet />
       </AppShell.Main>
     </AppShell>
   );

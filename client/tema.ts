@@ -107,10 +107,10 @@ export const tema = createTheme({
     Card: Card.extend({ defaultProps: { radius: 'lg' } }),
     Paper: Paper.extend({ defaultProps: { radius: 'lg' } }),
     Modal: Modal.extend({
-      defaultProps: { radius: 'lg', overlayProps: { blur: 4, backgroundOpacity: 0.5 } },
+      defaultProps: { radius: 'lg', overlayProps: { backgroundOpacity: 0.55 } },
     }),
     Drawer: Drawer.extend({
-      defaultProps: { overlayProps: { blur: 4, backgroundOpacity: 0.5 } },
+      defaultProps: { overlayProps: { backgroundOpacity: 0.55 } },
     }),
   },
 });

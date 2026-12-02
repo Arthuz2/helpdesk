@@ -30,8 +30,8 @@ export function VitrineDeAcesso({ className }: { className?: string }) {
           </Text>
         </Group>
         <ol className={estilos.etapas}>
-          {etapas.map(({ rotulo, icone: Icone }, ordem) => (
-            <li key={rotulo} className={estilos.etapa} style={{ '--ordem': ordem }}>
+          {etapas.map(({ rotulo, icone: Icone }) => (
+            <li key={rotulo} className={estilos.etapa}>
               <span className={estilos.ponto}>
                 <Icone size={14} />
               </span>

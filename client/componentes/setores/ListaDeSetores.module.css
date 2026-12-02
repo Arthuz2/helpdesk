@@ -1,0 +1,47 @@
+.moldura {
+  overflow: hidden;
+  border: 1px solid var(--borda-suave);
+  background-color: var(--fundo-cartao);
+}
+
+.cabecalho {
+  border-color: var(--borda-suave);
+  background-color: color-mix(in srgb, var(--mantine-color-text) 3%, transparent);
+}
+
+.linha {
+  border-color: var(--borda-suave);
+  transition: background-color 160ms ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--mantine-primary-color-filled) 7%, transparent);
+  }
+}
+
+.ordenar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.seta {
+  opacity: 0;
+  transition:
+    opacity 160ms ease,
+    rotate 220ms var(--curva-suave);
+
+  .ordenar:hover & {
+    opacity: 0.5;
+  }
+
+  [aria-sort='ascending'] & {
+    opacity: 1;
+  }
+
+  [aria-sort='descending'] & {
+    opacity: 1;
+    rotate: 180deg;
+  }
+}

@@ -9,13 +9,13 @@ body {
 @keyframes surgir {
   from {
     opacity: 0;
-    translate: 0 10px;
+    translate: 0 4px;
   }
 }
 
 .surgir {
-  animation: surgir 420ms var(--curva-suave) both;
-  animation-delay: calc(min(var(--ordem, 0), 12) * 45ms);
+  animation: surgir 240ms ease-out both;
+  animation-delay: calc(min(var(--ordem, 0), 3) * 40ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

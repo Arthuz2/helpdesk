@@ -1,18 +1,13 @@
 .navegacao {
   border-color: var(--borda-suave);
-  transition:
-    width 260ms var(--curva-suave),
-    transform 200ms ease;
 }
 
 .topo {
   border-color: var(--borda-suave);
-  background-color: color-mix(in srgb, var(--mantine-color-body) 78%, transparent);
-  backdrop-filter: blur(12px);
+  background-color: var(--mantine-color-body);
 }
 
 .principal {
-  transition: padding-inline-start 260ms var(--curva-suave);
   background-image: radial-gradient(
     60rem 24rem at 80% -8rem,
     color-mix(in srgb, var(--mantine-primary-color-filled) 12%, transparent),
@@ -28,10 +23,6 @@
 
   &:hover:not([data-active]) {
     background-color: color-mix(in srgb, var(--mantine-color-text) 6%, transparent);
-  }
-
-  &:hover .icone {
-    scale: 1.12;
   }
 
   &[data-active] {
@@ -51,7 +42,6 @@
 
 .icone {
   display: grid;
-  transition: scale 220ms var(--curva-suave);
 }
 
 .recolhido .item {
