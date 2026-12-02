@@ -1,4 +1,4 @@
-import { EntityRepository } from '@mikro-orm/mysql';
+import { EntityRepository, type FilterQuery } from '@mikro-orm/mysql';
 import { InjectRepository } from '@mikro-orm/nestjs';
 import {
   BadRequestException,
@@ -9,15 +9,24 @@ import {
 } from '@nestjs/common';
 import { CategoriasService } from '../categorias/categorias.service.js';
 import { Papel } from '../comum/papel.enum.js';
+import { intervaloDoPeriodo } from '../comum/periodo.js';
 import type { Usuario } from '../usuarios/usuario.entity.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
+import type { Chamado } from './chamado.entity.js';
 import { ChamadoRepository } from './chamado.repository.js';
 import type { AbrirChamadoDto } from './dto/abrir-chamado.dto.js';
 import type { EncaminharChamadoDto } from './dto/encaminhar-chamado.dto.js';
+import type { FiltrarChamadosDto } from './dto/filtrar-chamados.dto.js';
 import type { ReabrirChamadoDto } from './dto/reabrir-chamado.dto.js';
 import type { ResolverChamadoDto } from './dto/resolver-chamado.dto.js';
 import { HistoricoChamado } from './historico-chamado.entity.js';
 import { StatusChamado } from './status-chamado.js';
+
+const CHAMADOS_POR_PAGINA = 20;
+
+function escaparLike(texto: string) {
+  return texto.replace(/[\\%_]/g, (caractere) => `\\${caractere}`);
+}
 
 @Injectable()
 export class ChamadosService {
@@ -52,6 +61,42 @@ export class ChamadosService {
       { solicitante: usuario.id },
       { populate: ['categoria'], orderBy: { abertoEm: 'DESC', id: 'DESC' } },
     );
+  }
+
+  async pesquisar(filtros: FiltrarChamadosDto) {
+    const where: FilterQuery<Chamado> = {};
+
+    if (filtros.texto) {
+      const termo = `%${escaparLike(filtros.texto)}%`;
+      where.$or = [{ titulo: { $like: termo } }, { descricao: { $like: termo } }];
+    }
+    if (filtros.status) {
+      where.status = filtros.status;
+    }
+    if (filtros.prioridade) {
+      where.prioridade = filtros.prioridade;
+    }
+    if (filtros.categoriaId) {
+      where.categoria = filtros.categoriaId;
+    }
+    if (filtros.setorId) {
+      where.solicitante = { setor: filtros.setorId };
+    }
+    if (filtros.tecnicoId) {
+      where.tecnico = filtros.tecnicoId;
+    }
+    if (filtros.abertoDe || filtros.abertoAte) {
+      where.abertoEm = intervaloDoPeriodo({ de: filtros.abertoDe, ate: filtros.abertoAte });
+    }
+
+    const [itens, total] = await this.chamados.findAndCount(where, {
+      populate: ['solicitante.setor', 'tecnico.usuario', 'categoria'],
+      orderBy: { abertoEm: 'DESC', id: 'DESC' },
+      limit: CHAMADOS_POR_PAGINA,
+      offset: (filtros.pagina - 1) * CHAMADOS_POR_PAGINA,
+    });
+
+    return { itens, total, pagina: filtros.pagina, porPagina: CHAMADOS_POR_PAGINA };
   }
 
   listarFila() {
