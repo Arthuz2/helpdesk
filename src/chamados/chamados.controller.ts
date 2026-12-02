@@ -11,6 +11,7 @@ import {
   type EncaminharChamadoDto,
   encaminharChamadoSchema,
 } from './dto/encaminhar-chamado.dto.js';
+import { type ReabrirChamadoDto, reabrirChamadoSchema } from './dto/reabrir-chamado.dto.js';
 import { type ResolverChamadoDto, resolverChamadoSchema } from './dto/resolver-chamado.dto.js';
 
 @ApiTags('chamados')
@@ -103,5 +104,30 @@ export class ChamadosController {
     usuario: Usuario,
   ) {
     return this.chamadosService.resolver(id, dados, usuario);
+  }
+
+  @Patch(':id/confirmar')
+  confirmarChamadoAction(
+    @Param('id', { schema: idSchema })
+    id: number,
+
+    @UsuarioLogado()
+    usuario: Usuario,
+  ) {
+    return this.chamadosService.confirmar(id, usuario);
+  }
+
+  @Patch(':id/reabrir')
+  reabrirChamadoAction(
+    @Param('id', { schema: idSchema })
+    id: number,
+
+    @Body({ schema: reabrirChamadoSchema })
+    dados: ReabrirChamadoDto,
+
+    @UsuarioLogado()
+    usuario: Usuario,
+  ) {
+    return this.chamadosService.reabrir(id, dados, usuario);
   }
 }
