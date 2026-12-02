@@ -12,6 +12,7 @@ import { Notifications } from '@mantine/notifications';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './api/queryClient';
 import App from './App';
+import { ProvedorSessao } from './sessao/ProvedorSessao';
 import { tema, variaveisCss } from './tema';
 
 createRoot(document.getElementById('root')!).render(
@@ -19,7 +20,9 @@ createRoot(document.getElementById('root')!).render(
     <MantineProvider theme={tema} cssVariablesResolver={variaveisCss} defaultColorScheme="auto">
       <Notifications position="top-right" />
       <QueryClientProvider client={queryClient}>
-        <App />
+        <ProvedorSessao>
+          <App />
+        </ProvedorSessao>
       </QueryClientProvider>
     </MantineProvider>
   </StrictMode>,
