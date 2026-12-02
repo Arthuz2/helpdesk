@@ -44,7 +44,7 @@ export function Pesquisa() {
     <Stack gap="lg" maw={1400} mx="auto">
       <CabecalhoPagina
         titulo="Pesquisa"
-        descricao="Encontre qualquer chamado por texto, status, prioridade, setor, técnico ou período."
+        descricao="Encontre qualquer chamado pelo título, status, prioridade, setor, técnico ou período."
       />
 
       <FormularioDePesquisa

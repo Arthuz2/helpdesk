@@ -67,8 +67,7 @@ export class ChamadosService {
     const where: FilterQuery<Chamado> = {};
 
     if (filtros.texto) {
-      const termo = `%${escaparLike(filtros.texto)}%`;
-      where.$or = [{ titulo: { $like: termo } }, { descricao: { $like: termo } }];
+      where.titulo = { $like: `%${escaparLike(filtros.texto)}%` };
     }
     if (filtros.status) {
       where.status = filtros.status;

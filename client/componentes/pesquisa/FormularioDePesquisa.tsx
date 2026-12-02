@@ -98,8 +98,8 @@ export function FormularioDePesquisa({
       <form noValidate onSubmit={form.onSubmit((valores) => aoPesquisar(paraFiltros(valores)))}>
         <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }}>
           <TextInput
-            label="Texto"
-            placeholder="No título ou na descrição"
+            label="Título"
+            placeholder="Parte do título"
             leftSection={<IconSearch size={16} aria-hidden />}
             {...form.getInputProps('texto')}
           />
