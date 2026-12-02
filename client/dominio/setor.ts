@@ -1,5 +1,3 @@
-export interface Setor {
-  id: number;
-  nome: string;
-  ativo: boolean;
-}
+import type { ItemDeCadastro } from './cadastro';
+
+export type Setor = ItemDeCadastro;

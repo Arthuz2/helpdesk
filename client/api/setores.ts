@@ -1,9 +1,6 @@
+import type { DadosDeCadastro } from '../dominio/cadastro';
 import type { Setor } from '../dominio/setor';
 import { api } from './cliente';
-
-export interface DadosSetor {
-  nome: string;
-}
 
 export async function listarAtivos() {
   const { data } = await api.get<Setor[]>('/setores');
@@ -15,12 +12,12 @@ export async function listarTodos() {
   return data;
 }
 
-export async function criar(dados: DadosSetor) {
+export async function criar(dados: DadosDeCadastro) {
   const { data } = await api.post<Setor>('/setores', dados);
   return data;
 }
 
-export async function atualizar(id: number, dados: DadosSetor) {
+export async function atualizar(id: number, dados: DadosDeCadastro) {
   const { data } = await api.patch<Setor>(`/setores/${id}`, dados);
   return data;
 }

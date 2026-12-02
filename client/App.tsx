@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { CAMINHOS } from './nucleo/caminhos';
 import { Layout } from './componentes/layout/Layout';
 import { RotaProtegida } from './componentes/layout/RotaProtegida';
+import { Categorias } from './paginas/Categorias';
 import { EmBreve } from './paginas/EmBreve';
 import { Login } from './paginas/Login';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
@@ -30,7 +31,7 @@ export default function App() {
               <Route path={CAMINHOS.dashboard} element={<EmBreve titulo="Dashboard" />} />
               <Route path={CAMINHOS.usuarios} element={<EmBreve titulo="Usuários" />} />
               <Route path={CAMINHOS.setores} element={<Setores />} />
-              <Route path={CAMINHOS.categorias} element={<EmBreve titulo="Categorias" />} />
+              <Route path={CAMINHOS.categorias} element={<Categorias />} />
             </Route>
 
             <Route path="*" element={<NaoEncontrada />} />
