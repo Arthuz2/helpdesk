@@ -18,7 +18,7 @@ export function VitrineDeAcesso({ className }: { className?: string }) {
       <Logo />
       <div>
         <Text className={estilos.frase} ff="heading">
-          O suporte de TI no pulso da empresa.
+          Cada chamado, do pedido à solução.
         </Text>
         <LinhaDePulso duracao="3.2s" />
       </div>
