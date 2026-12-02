@@ -1,4 +1,4 @@
-import type { Chamado, Prioridade } from '../dominio/chamado';
+import type { Chamado, DetalheDoChamado, Prioridade } from '../dominio/chamado';
 import { api } from './cliente';
 
 export interface DadosAbrirChamado {
@@ -15,5 +15,10 @@ export async function abrirChamado(dados: DadosAbrirChamado) {
 
 export async function listarMeus() {
   const { data } = await api.get<Chamado[]>('/chamados/meus');
+  return data;
+}
+
+export async function buscarChamado(id: number) {
+  const { data } = await api.get<DetalheDoChamado>(`/chamados/${id}`);
   return data;
 }

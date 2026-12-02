@@ -1,4 +1,5 @@
 import type { Categoria } from './categoria';
+import type { Papel, Usuario } from './usuario';
 
 export const STATUS_CHAMADO = ['ABERTO', 'EM_ATENDIMENTO', 'RESOLVIDO', 'FINALIZADO'] as const;
 
@@ -30,4 +31,30 @@ export interface Chamado {
   categoria: Categoria;
   abertoEm: string;
   finalizadoEm: string | null;
+}
+
+export interface Pessoa {
+  id: number;
+  nome: string;
+  email: string;
+  papel: Papel;
+}
+
+export interface ChamadoCompleto extends Chamado {
+  solicitante: Usuario;
+  tecnico: { id: number; usuario: Pessoa } | null;
+}
+
+export interface RegistroDoHistorico {
+  id: number;
+  usuario: Pessoa;
+  statusAnterior: StatusChamado | null;
+  statusNovo: StatusChamado;
+  comentario: string | null;
+  criadoEm: string;
+}
+
+export interface DetalheDoChamado {
+  chamado: ChamadoCompleto;
+  historico: RegistroDoHistorico[];
 }
