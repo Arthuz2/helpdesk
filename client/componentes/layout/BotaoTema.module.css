@@ -1,0 +1,11 @@
+.icone {
+  animation: girar 380ms var(--curva-suave);
+}
+
+@keyframes girar {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
+}
