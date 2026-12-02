@@ -1,0 +1,100 @@
+.vitrine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-xl);
+  padding: clamp(2rem, 4vw, 4rem);
+  border-inline-end: 1px solid var(--borda-suave);
+  background-color: var(--fundo-menu);
+}
+
+.brilho {
+  position: absolute;
+  z-index: -1;
+  inset: -30%;
+  background-image:
+    radial-gradient(
+      38% 38% at 30% 35%,
+      color-mix(in srgb, var(--mantine-primary-color-filled) 34%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      30% 30% at 70% 70%,
+      color-mix(in srgb, var(--mantine-color-roxo-5) 26%, transparent),
+      transparent
+    );
+  animation: vagar 16s ease-in-out infinite alternate;
+}
+
+@keyframes vagar {
+  to {
+    translate: 6% -5%;
+    rotate: 8deg;
+  }
+}
+
+.frase {
+  max-width: 14ch;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.chamado {
+  max-width: 440px;
+  padding: var(--mantine-spacing-lg);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--mantine-radius-lg);
+  background-color: color-mix(in srgb, var(--fundo-cartao) 82%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.etapas {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: var(--mantine-spacing-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--mantine-font-size-sm);
+  animation: acender 8s calc(var(--ordem) * 1.5s) infinite both;
+}
+
+.ponto {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--texto-sobre-roxo);
+  background-color: var(--mantine-primary-color-filled);
+}
+
+@keyframes acender {
+  0% {
+    opacity: 0.3;
+    translate: -4px 0;
+  }
+  6%,
+  72% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  82%,
+  100% {
+    opacity: 0.3;
+    translate: -4px 0;
+  }
+}
