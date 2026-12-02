@@ -7,6 +7,11 @@ import { UsuarioLogado } from '../comum/usuario-logado.decorator.js';
 import type { Usuario } from '../usuarios/usuario.entity.js';
 import { ChamadosService } from './chamados.service.js';
 import { type AbrirChamadoDto, abrirChamadoSchema } from './dto/abrir-chamado.dto.js';
+import {
+  type EncaminharChamadoDto,
+  encaminharChamadoSchema,
+} from './dto/encaminhar-chamado.dto.js';
+import { type ResolverChamadoDto, resolverChamadoSchema } from './dto/resolver-chamado.dto.js';
 
 @ApiTags('chamados')
 @Controller('chamados')
@@ -68,5 +73,35 @@ export class ChamadosController {
     usuario: Usuario,
   ) {
     return this.chamadosService.assumir(id, usuario);
+  }
+
+  @Patch(':id/encaminhar')
+  @Perfis(Papel.TECNICO)
+  encaminharChamadoAction(
+    @Param('id', { schema: idSchema })
+    id: number,
+
+    @Body({ schema: encaminharChamadoSchema })
+    dados: EncaminharChamadoDto,
+
+    @UsuarioLogado()
+    usuario: Usuario,
+  ) {
+    return this.chamadosService.encaminhar(id, dados, usuario);
+  }
+
+  @Patch(':id/resolver')
+  @Perfis(Papel.TECNICO)
+  resolverChamadoAction(
+    @Param('id', { schema: idSchema })
+    id: number,
+
+    @Body({ schema: resolverChamadoSchema })
+    dados: ResolverChamadoDto,
+
+    @UsuarioLogado()
+    usuario: Usuario,
+  ) {
+    return this.chamadosService.resolver(id, dados, usuario);
   }
 }

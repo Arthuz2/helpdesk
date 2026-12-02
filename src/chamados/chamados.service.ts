@@ -13,6 +13,8 @@ import type { Usuario } from '../usuarios/usuario.entity.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { ChamadoRepository } from './chamado.repository.js';
 import type { AbrirChamadoDto } from './dto/abrir-chamado.dto.js';
+import type { EncaminharChamadoDto } from './dto/encaminhar-chamado.dto.js';
+import type { ResolverChamadoDto } from './dto/resolver-chamado.dto.js';
 import { HistoricoChamado } from './historico-chamado.entity.js';
 import { StatusChamado } from './status-chamado.js';
 
@@ -86,6 +88,48 @@ export class ChamadosService {
     return this.chamados.salvarComHistorico(chamado, historico);
   }
 
+  async encaminhar(id: number, dados: EncaminharChamadoDto, usuario: Usuario) {
+    const { chamado, tecnico } = await this.buscarChamadoDoResponsavel(id, usuario);
+    if (chamado.status !== StatusChamado.EM_ATENDIMENTO) {
+      throw new ConflictException('Só é possível encaminhar chamados em atendimento');
+    }
+    if (dados.tecnicoId === tecnico.id) {
+      throw new BadRequestException('Você já é o técnico responsável por este chamado');
+    }
+
+    const novoTecnico = await this.usuariosService.buscarTecnicoAtivoPorId(dados.tecnicoId);
+    if (!novoTecnico) {
+      throw new BadRequestException('Técnico não encontrado ou inativo');
+    }
+
+    chamado.tecnico = novoTecnico;
+    const historico = new HistoricoChamado(
+      chamado,
+      usuario,
+      chamado.status,
+      chamado.status,
+      dados.comentario,
+    );
+
+    return this.chamados.salvarComHistorico(chamado, historico);
+  }
+
+  async resolver(id: number, dados: ResolverChamadoDto, usuario: Usuario) {
+    const { chamado } = await this.buscarChamadoDoResponsavel(id, usuario);
+    const statusAnterior = chamado.status;
+
+    chamado.mudarStatus(StatusChamado.RESOLVIDO);
+    const historico = new HistoricoChamado(
+      chamado,
+      usuario,
+      statusAnterior,
+      chamado.status,
+      dados.comentario,
+    );
+
+    return this.chamados.salvarComHistorico(chamado, historico);
+  }
+
   async buscarPorId(id: number, usuario: Usuario) {
     const chamado = await this.chamados.findOne(id, {
       populate: ['solicitante.setor', 'tecnico.usuario', 'categoria'],
@@ -103,6 +147,20 @@ export class ChamadosService {
     );
 
     return { chamado, historico };
+  }
+
+  private async buscarChamadoDoResponsavel(id: number, usuario: Usuario) {
+    const chamado = await this.chamados.findOne(id);
+    if (!chamado) {
+      throw new NotFoundException('Chamado não encontrado');
+    }
+
+    const tecnico = await this.buscarTecnico(usuario);
+    if (chamado.tecnico?.id !== tecnico.id) {
+      throw new ForbiddenException('Só o técnico responsável pode alterar este chamado');
+    }
+
+    return { chamado, tecnico };
   }
 
   private async buscarTecnico(usuario: Usuario) {
