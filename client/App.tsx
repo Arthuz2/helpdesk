@@ -8,6 +8,7 @@ import { Chamado } from './paginas/Chamado';
 import { EmBreve } from './paginas/EmBreve';
 import { Fila } from './paginas/Fila';
 import { Login } from './paginas/Login';
+import { Pesquisa } from './paginas/Pesquisa';
 import { MeusChamados } from './paginas/MeusChamados';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { PaginaInicial } from './paginas/PaginaInicial';
@@ -29,7 +30,7 @@ export default function App() {
 
             <Route element={<RotaProtegida perfis={['TECNICO', 'ADMIN']} />}>
               <Route path={CAMINHOS.fila} element={<Fila />} />
-              <Route path={CAMINHOS.pesquisa} element={<EmBreve titulo="Pesquisa" />} />
+              <Route path={CAMINHOS.pesquisa} element={<Pesquisa />} />
             </Route>
 
             <Route element={<RotaProtegida perfis={['ADMIN']} />}>

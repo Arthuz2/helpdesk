@@ -61,7 +61,6 @@ const SECOES: SecaoMenu[] = [
         caminho: CAMINHOS.pesquisa,
         icone: IconSearch,
         perfis: ATENDENTES,
-        emConstrucao: true,
       },
     ],
   },
