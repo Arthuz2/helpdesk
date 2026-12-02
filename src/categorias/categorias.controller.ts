@@ -14,7 +14,7 @@ export class CategoriasController {
 
   @Get()
   listarCategoriasAction() {
-    return this.categoriasService.listar();
+    return this.categoriasService.listarAtivas();
   }
 
   @Get('todas')

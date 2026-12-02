@@ -13,7 +13,7 @@ export class CategoriasService {
     private readonly em: EntityManager,
   ) {}
 
-  listar() {
+  listarAtivas() {
     return this.categorias.find({ ativo: true }, { orderBy: { nome: 'ASC' } });
   }
 
