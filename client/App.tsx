@@ -6,6 +6,7 @@ import { AbrirChamado } from './paginas/AbrirChamado';
 import { Categorias } from './paginas/Categorias';
 import { Chamado } from './paginas/Chamado';
 import { EmBreve } from './paginas/EmBreve';
+import { Fila } from './paginas/Fila';
 import { Login } from './paginas/Login';
 import { MeusChamados } from './paginas/MeusChamados';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
@@ -27,7 +28,7 @@ export default function App() {
             <Route path="/chamados/:id" element={<Chamado />} />
 
             <Route element={<RotaProtegida perfis={['TECNICO', 'ADMIN']} />}>
-              <Route path={CAMINHOS.fila} element={<EmBreve titulo="Fila de chamados" />} />
+              <Route path={CAMINHOS.fila} element={<Fila />} />
               <Route path={CAMINHOS.pesquisa} element={<EmBreve titulo="Pesquisa" />} />
             </Route>
 

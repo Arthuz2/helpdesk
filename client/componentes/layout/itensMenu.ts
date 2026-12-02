@@ -49,7 +49,6 @@ const SECOES: SecaoMenu[] = [
         caminho: CAMINHOS.fila,
         icone: IconInbox,
         perfis: ATENDENTES,
-        emConstrucao: true,
       },
       {
         rotulo: 'Meus chamados',

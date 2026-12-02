@@ -58,3 +58,7 @@ export interface DetalheDoChamado {
   chamado: ChamadoCompleto;
   historico: RegistroDoHistorico[];
 }
+
+export interface ChamadoNaFila extends Chamado {
+  solicitante: Pessoa;
+}
