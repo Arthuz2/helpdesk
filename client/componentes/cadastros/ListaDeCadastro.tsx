@@ -9,50 +9,53 @@ import {
   Tooltip,
   UnstyledButton,
 } from '@mantine/core';
-import {
-  IconArrowUp,
-  IconBuilding,
-  IconCircleCheck,
-  IconCircleOff,
-  IconEdit,
-} from '@tabler/icons-react';
+import { IconArrowUp, IconCircleCheck, IconCircleOff, IconEdit } from '@tabler/icons-react';
 import { useState } from 'react';
-import type { Setor } from '../../dominio/setor';
-import estilos from './ListaDeSetores.module.css';
+import type { ItemDeCadastro } from '../../dominio/cadastro';
+import estilos from './ListaDeCadastro.module.css';
+import type { Cadastro } from './tipos';
 
-interface ListaDeSetoresProps {
-  setores: Setor[];
+interface ListaDeCadastroProps {
+  cadastro: Cadastro;
+  itens: ItemDeCadastro[];
   busca: string;
-  aoEditar: (setor: Setor) => void;
-  aoMudarSituacao: (setor: Setor) => void;
+  aoEditar: (item: ItemDeCadastro) => void;
+  aoMudarSituacao: (item: ItemDeCadastro) => void;
 }
 
-function Situacao({ setor }: { setor: Setor }) {
+interface ItemProps {
+  cadastro: Cadastro;
+  item: ItemDeCadastro;
+}
+
+function Situacao({ cadastro, item }: ItemProps) {
   return (
-    <Badge variant="dot" color={setor.ativo ? 'green' : 'gray'} tt="none">
-      {setor.ativo ? 'Ativo' : 'Inativo'}
+    <Badge variant="dot" color={item.ativo ? 'green' : 'gray'} tt="none">
+      {item.ativo ? cadastro.textos.ativo : cadastro.textos.inativo}
     </Badge>
   );
 }
 
-function Nome({ setor, busca }: { setor: Setor; busca: string }) {
+function Nome({ cadastro, item, busca }: ItemProps & { busca: string }) {
+  const Icone = cadastro.icone;
+
   return (
     <Group gap="sm" wrap="nowrap" miw={0}>
-      <IconBuilding size={18} aria-hidden opacity={0.6} />
+      <Icone size={18} aria-hidden opacity={0.6} />
       <Highlight highlight={busca} size="sm" fw={600} truncate>
-        {setor.nome}
+        {item.nome}
       </Highlight>
     </Group>
   );
 }
 
 function Acoes({
-  setor,
+  item,
   aoEditar,
   aoMudarSituacao,
-}: Omit<ListaDeSetoresProps, 'setores' | 'busca'> & { setor: Setor }) {
-  const rotuloSituacao = setor.ativo ? 'Desativar' : 'Reativar';
-  const IconeSituacao = setor.ativo ? IconCircleOff : IconCircleCheck;
+}: Pick<ListaDeCadastroProps, 'aoEditar' | 'aoMudarSituacao'> & { item: ItemDeCadastro }) {
+  const rotuloSituacao = item.ativo ? 'Desativar' : 'Reativar';
+  const IconeSituacao = item.ativo ? IconCircleOff : IconCircleCheck;
 
   return (
     <Group gap={4} justify="flex-end" wrap="nowrap">
@@ -60,8 +63,8 @@ function Acoes({
         <ActionIcon
           variant="subtle"
           size="lg"
-          aria-label={`Editar ${setor.nome}`}
-          onClick={() => aoEditar(setor)}
+          aria-label={`Editar ${item.nome}`}
+          onClick={() => aoEditar(item)}
         >
           <IconEdit size={18} aria-hidden />
         </ActionIcon>
@@ -70,9 +73,9 @@ function Acoes({
         <ActionIcon
           variant="subtle"
           size="lg"
-          color={setor.ativo ? 'red' : 'green'}
-          aria-label={`${rotuloSituacao} ${setor.nome}`}
-          onClick={() => aoMudarSituacao(setor)}
+          color={item.ativo ? 'red' : 'green'}
+          aria-label={`${rotuloSituacao} ${item.nome}`}
+          onClick={() => aoMudarSituacao(item)}
         >
           <IconeSituacao size={18} aria-hidden />
         </ActionIcon>
@@ -81,9 +84,15 @@ function Acoes({
   );
 }
 
-export function ListaDeSetores({ setores, busca, aoEditar, aoMudarSituacao }: ListaDeSetoresProps) {
+export function ListaDeCadastro({
+  cadastro,
+  itens,
+  busca,
+  aoEditar,
+  aoMudarSituacao,
+}: ListaDeCadastroProps) {
   const [crescente, setCrescente] = useState(true);
-  const ordenados = setores.toSorted(
+  const ordenados = itens.toSorted(
     (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') * (crescente ? 1 : -1),
   );
 
@@ -109,16 +118,16 @@ export function ListaDeSetores({ setores, busca, aoEditar, aoMudarSituacao }: Li
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
-            {ordenados.map((setor) => (
-              <Table.Tr key={setor.id} className={estilos.linha}>
+            {ordenados.map((item) => (
+              <Table.Tr key={item.id} className={estilos.linha}>
                 <Table.Td>
-                  <Nome setor={setor} busca={busca} />
+                  <Nome cadastro={cadastro} item={item} busca={busca} />
                 </Table.Td>
                 <Table.Td>
-                  <Situacao setor={setor} />
+                  <Situacao cadastro={cadastro} item={item} />
                 </Table.Td>
                 <Table.Td>
-                  <Acoes setor={setor} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
+                  <Acoes item={item} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
                 </Table.Td>
               </Table.Tr>
             ))}
@@ -127,14 +136,14 @@ export function ListaDeSetores({ setores, busca, aoEditar, aoMudarSituacao }: Li
       </Paper>
 
       <Stack hiddenFrom="sm" gap="sm">
-        {ordenados.map((setor) => (
-          <Paper key={setor.id} className={estilos.moldura} p="md">
+        {ordenados.map((item) => (
+          <Paper key={item.id} className={estilos.moldura} p="md">
             <Group justify="space-between" wrap="nowrap">
               <Stack gap={6} miw={0}>
-                <Nome setor={setor} busca={busca} />
-                <Situacao setor={setor} />
+                <Nome cadastro={cadastro} item={item} busca={busca} />
+                <Situacao cadastro={cadastro} item={item} />
               </Stack>
-              <Acoes setor={setor} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
+              <Acoes item={item} aoEditar={aoEditar} aoMudarSituacao={aoMudarSituacao} />
             </Group>
           </Paper>
         ))}

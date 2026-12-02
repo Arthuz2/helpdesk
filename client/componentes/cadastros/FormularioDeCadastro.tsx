@@ -2,9 +2,10 @@ import { Button, Group, Stack, TextInput } from '@mantine/core';
 import { schemaResolver, useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { z } from 'zod';
-import type { Setor } from '../../dominio/setor';
-import { useAtualizarSetor, useCriarSetor } from '../../hooks/useSetores';
+import type { DadosDeCadastro, ItemDeCadastro } from '../../dominio/cadastro';
+import { useAcaoDeCadastro } from '../../hooks/useAcaoDeCadastro';
 import { MensagemErro } from '../feedback/MensagemErro';
+import type { Cadastro } from './tipos';
 
 const NOME_MINIMO = 2;
 const NOME_MAXIMO = 80;
@@ -17,18 +18,27 @@ const schema = z.object({
     .max(NOME_MAXIMO, { error: `Use no máximo ${NOME_MAXIMO} letras` }),
 });
 
-interface FormularioSetorProps {
-  setor: Setor | null;
+interface FormularioDeCadastroProps {
+  cadastro: Cadastro;
+  item: ItemDeCadastro | null;
   aoConcluir: () => void;
   aoCancelar: () => void;
 }
 
-export function FormularioSetor({ setor, aoConcluir, aoCancelar }: FormularioSetorProps) {
-  const criar = useCriarSetor();
-  const atualizar = useAtualizarSetor();
+export function FormularioDeCadastro({
+  cadastro: { textos, chave, api },
+  item,
+  aoConcluir,
+  aoCancelar,
+}: FormularioDeCadastroProps) {
+  const criar = useAcaoDeCadastro(chave, api.criar);
+  const atualizar = useAcaoDeCadastro(
+    chave,
+    ({ id, dados }: { id: number; dados: DadosDeCadastro }) => api.atualizar(id, dados),
+  );
 
   const form = useForm({
-    initialValues: { nome: setor?.nome ?? '' },
+    initialValues: { nome: item?.nome ?? '' },
     validate: schemaResolver(schema, { sync: true }),
   });
 
@@ -40,10 +50,10 @@ export function FormularioSetor({ setor, aoConcluir, aoCancelar }: FormularioSet
   function salvar(valores: typeof form.values) {
     const dados = schema.parse(valores);
 
-    if (setor) {
-      atualizar.mutate({ id: setor.id, dados }, { onSuccess: () => concluir('Setor atualizado') });
+    if (item) {
+      atualizar.mutate({ id: item.id, dados }, { onSuccess: () => concluir(textos.atualizado) });
     } else {
-      criar.mutate(dados, { onSuccess: () => concluir('Setor criado') });
+      criar.mutate(dados, { onSuccess: () => concluir(textos.criado) });
     }
   }
 
@@ -54,8 +64,8 @@ export function FormularioSetor({ setor, aoConcluir, aoCancelar }: FormularioSet
       <Stack>
         {erro && <MensagemErro erro={erro} titulo="Não foi possível salvar" />}
         <TextInput
-          label="Nome do setor"
-          placeholder="Ex.: Financeiro"
+          label={textos.rotuloNome}
+          placeholder={textos.exemploNome}
           description={`De ${NOME_MINIMO} a ${NOME_MAXIMO} letras`}
           maxLength={NOME_MAXIMO}
           withAsterisk
@@ -67,7 +77,7 @@ export function FormularioSetor({ setor, aoConcluir, aoCancelar }: FormularioSet
             Cancelar
           </Button>
           <Button type="submit" loading={criar.isPending || atualizar.isPending}>
-            {setor ? 'Salvar alterações' : 'Criar setor'}
+            {item ? 'Salvar alterações' : textos.criar}
           </Button>
         </Group>
       </Stack>
