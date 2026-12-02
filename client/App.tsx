@@ -6,6 +6,7 @@ import { EmBreve } from './paginas/EmBreve';
 import { Login } from './paginas/Login';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { PaginaInicial } from './paginas/PaginaInicial';
+import { Setores } from './paginas/Setores';
 
 export default function App() {
   return (
@@ -28,7 +29,7 @@ export default function App() {
             <Route element={<RotaProtegida perfis={['ADMIN']} />}>
               <Route path={CAMINHOS.dashboard} element={<EmBreve titulo="Dashboard" />} />
               <Route path={CAMINHOS.usuarios} element={<EmBreve titulo="Usuários" />} />
-              <Route path={CAMINHOS.setores} element={<EmBreve titulo="Setores" />} />
+              <Route path={CAMINHOS.setores} element={<Setores />} />
               <Route path={CAMINHOS.categorias} element={<EmBreve titulo="Categorias" />} />
             </Route>
 
