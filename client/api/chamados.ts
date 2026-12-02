@@ -12,3 +12,8 @@ export async function abrirChamado(dados: DadosAbrirChamado) {
   const { data } = await api.post<Chamado>('/chamados', dados);
   return data;
 }
+
+export async function listarMeus() {
+  const { data } = await api.get<Chamado[]>('/chamados/meus');
+  return data;
+}

@@ -56,7 +56,6 @@ const SECOES: SecaoMenu[] = [
         caminho: CAMINHOS.meusChamados,
         icone: IconClipboardList,
         perfis: TODOS,
-        emConstrucao: true,
       },
       {
         rotulo: 'Pesquisa',
