@@ -1,0 +1,27 @@
+.filtro {
+  padding: var(--mantine-spacing-md);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--mantine-radius-lg);
+  background-color: var(--fundo-cartao);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--cor) 50%, var(--borda-suave));
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--cor);
+    background-color: color-mix(in srgb, var(--cor) 12%, var(--fundo-cartao));
+  }
+}
+
+.total {
+  display: block;
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
