@@ -2,6 +2,7 @@ import { Button, Grid, Group, Paper, Skeleton, Stack, Text, Title } from '@manti
 import { IconArrowLeft, IconLock, IconMapOff } from '@tabler/icons-react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { statusDoErro } from '../api/erros';
+import { AcoesChamado } from '../componentes/chamados/AcoesChamado';
 import { DetalhesDoChamado } from '../componentes/chamados/DetalhesDoChamado';
 import { EtiquetaStatus } from '../componentes/chamados/EtiquetaStatus';
 import { LinhaDoTempo } from '../componentes/chamados/LinhaDoTempo';
@@ -107,7 +108,10 @@ export function Chamado() {
           </Text>
           <EtiquetaStatus status={chamado.status} />
         </Group>
-        <Title order={1}>{chamado.titulo}</Title>
+        <Group justify="space-between" align="flex-start" gap="md">
+          <Title order={1}>{chamado.titulo}</Title>
+          <AcoesChamado chamado={chamado} />
+        </Group>
       </Stack>
 
       <Grid gap="lg">
