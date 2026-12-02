@@ -1,3 +1,5 @@
+import type { Categoria } from './categoria';
+
 export const STATUS_CHAMADO = ['ABERTO', 'EM_ATENDIMENTO', 'RESOLVIDO', 'FINALIZADO'] as const;
 
 export type StatusChamado = (typeof STATUS_CHAMADO)[number];
@@ -18,3 +20,14 @@ export const ROTULO_PRIORIDADE: Record<Prioridade, string> = {
   MEDIA: 'Média',
   ALTA: 'Alta',
 };
+
+export interface Chamado {
+  id: number;
+  titulo: string;
+  descricao: string;
+  prioridade: Prioridade;
+  status: StatusChamado;
+  categoria: Categoria;
+  abertoEm: string;
+  finalizadoEm: string | null;
+}
