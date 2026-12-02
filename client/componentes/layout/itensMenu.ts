@@ -75,7 +75,6 @@ const SECOES: SecaoMenu[] = [
         caminho: CAMINHOS.usuarios,
         icone: IconUsers,
         perfis: ADMIN,
-        emConstrucao: true,
       },
       {
         rotulo: 'Setores',
