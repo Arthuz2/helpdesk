@@ -1,5 +1,6 @@
-import { Button, Group, Modal, Text } from '@mantine/core';
+import { Button, Group, Modal, Stack, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
+import { MensagemErro } from './MensagemErro';
 
 interface ConfirmarAcaoProps {
   aberto: boolean;
@@ -8,6 +9,7 @@ interface ConfirmarAcaoProps {
   textoConfirmar?: string;
   cor?: string;
   carregando?: boolean;
+  erro?: unknown;
   aoConfirmar: () => void;
   aoFechar: () => void;
 }
@@ -19,20 +21,24 @@ export function ConfirmarAcao({
   textoConfirmar = 'Confirmar',
   cor = 'red',
   carregando = false,
+  erro,
   aoConfirmar,
   aoFechar,
 }: ConfirmarAcaoProps) {
   return (
     <Modal opened={aberto} onClose={aoFechar} title={titulo} centered>
-      <Text size="sm">{mensagem}</Text>
-      <Group justify="flex-end" mt="lg">
-        <Button variant="default" onClick={aoFechar} disabled={carregando}>
-          Cancelar
-        </Button>
-        <Button color={cor} onClick={aoConfirmar} loading={carregando}>
-          {textoConfirmar}
-        </Button>
-      </Group>
+      <Stack>
+        <Text size="sm">{mensagem}</Text>
+        {Boolean(erro) && <MensagemErro erro={erro} titulo="Não foi possível concluir" />}
+        <Group justify="flex-end">
+          <Button variant="default" onClick={aoFechar} disabled={carregando}>
+            Cancelar
+          </Button>
+          <Button color={cor} onClick={aoConfirmar} loading={carregando}>
+            {textoConfirmar}
+          </Button>
+        </Group>
+      </Stack>
     </Modal>
   );
 }
