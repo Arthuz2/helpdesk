@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { assumirChamado, listarAtendendo, listarFila } from '../api/chamados';
+import { useQuery } from '@tanstack/react-query';
+import { listarAtendendo, listarFila } from '../api/chamados';
 
 const ATUALIZAR_A_CADA = 30_000;
 
@@ -16,14 +16,5 @@ export function useAtendendo(ehTecnico: boolean) {
     queryKey: ['chamados', 'atendendo'],
     queryFn: listarAtendendo,
     enabled: ehTecnico,
-  });
-}
-
-export function useAssumirChamado() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: assumirChamado,
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['chamados'] }),
   });
 }

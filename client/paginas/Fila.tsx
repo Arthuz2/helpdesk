@@ -1,13 +1,12 @@
 import { Button, Group, Stack, Text } from '@mantine/core';
-import { notifications } from '@mantine/notifications';
 import { IconCoffee, IconInbox, IconUser } from '@tabler/icons-react';
-import { mensagemDoErro, statusDoErro } from '../api/erros';
+import { avisarChamadoAssumido, avisarFalhaAoAssumir } from '../componentes/chamados/avisos';
 import { CardChamado } from '../componentes/chamados/CardChamado';
 import { SecaoDeChamados } from '../componentes/chamados/SecaoDeChamados';
 import { CabecalhoPagina } from '../componentes/layout/CabecalhoPagina';
 import type { ChamadoNaFila } from '../dominio/chamado';
-import { formatarNumeroChamado } from '../formatar';
-import { useAssumirChamado, useAtendendo, useFila } from '../hooks/useFilaDeChamados';
+import { useAssumirChamado } from '../hooks/useAcoesChamado';
+import { useAtendendo, useFila } from '../hooks/useFilaDeChamados';
 import { useSessao } from '../sessao/useSessao';
 
 function Solicitante({ chamado }: { chamado: ChamadoNaFila }) {
@@ -27,21 +26,9 @@ export function Fila() {
   const assumir = useAssumirChamado();
 
   function assumirChamado(chamado: ChamadoNaFila) {
-    const numero = formatarNumeroChamado(chamado.id);
-
     assumir.mutate(chamado.id, {
-      onSuccess: () =>
-        notifications.show({ color: 'green', message: `Chamado ${numero} assumido` }),
-      onError: (erro) =>
-        notifications.show(
-          statusDoErro(erro) === 409
-            ? {
-                color: 'yellow',
-                title: 'Outro técnico assumiu antes',
-                message: `O chamado ${numero} já saiu da fila.`,
-              }
-            : { color: 'red', title: 'Não foi possível assumir', message: mensagemDoErro(erro) },
-        ),
+      onSuccess: () => avisarChamadoAssumido(chamado.id),
+      onError: (erro) => avisarFalhaAoAssumir(chamado.id, erro),
     });
   }
 

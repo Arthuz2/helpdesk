@@ -37,3 +37,28 @@ export async function assumirChamado(id: number) {
   const { data } = await api.patch<Chamado>(`/chamados/${id}/assumir`);
   return data;
 }
+
+export interface DadosEncaminharChamado {
+  tecnicoId: number;
+  comentario: string;
+}
+
+export async function encaminharChamado(id: number, dados: DadosEncaminharChamado) {
+  const { data } = await api.patch<Chamado>(`/chamados/${id}/encaminhar`, dados);
+  return data;
+}
+
+export async function resolverChamado(id: number, comentario: string) {
+  const { data } = await api.patch<Chamado>(`/chamados/${id}/resolver`, { comentario });
+  return data;
+}
+
+export async function confirmarSolucao(id: number) {
+  const { data } = await api.patch<Chamado>(`/chamados/${id}/confirmar`);
+  return data;
+}
+
+export async function reabrirChamado(id: number, comentario: string) {
+  const { data } = await api.patch<Chamado>(`/chamados/${id}/reabrir`, { comentario });
+  return data;
+}
