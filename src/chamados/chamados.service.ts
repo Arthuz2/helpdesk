@@ -14,6 +14,7 @@ import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { ChamadoRepository } from './chamado.repository.js';
 import type { AbrirChamadoDto } from './dto/abrir-chamado.dto.js';
 import type { EncaminharChamadoDto } from './dto/encaminhar-chamado.dto.js';
+import type { ReabrirChamadoDto } from './dto/reabrir-chamado.dto.js';
 import type { ResolverChamadoDto } from './dto/resolver-chamado.dto.js';
 import { HistoricoChamado } from './historico-chamado.entity.js';
 import { StatusChamado } from './status-chamado.js';
@@ -130,6 +131,35 @@ export class ChamadosService {
     return this.chamados.salvarComHistorico(chamado, historico);
   }
 
+  async confirmar(id: number, usuario: Usuario) {
+    const chamado = await this.buscarChamadoDoSolicitante(id, usuario);
+    const statusAnterior = chamado.status;
+
+    chamado.mudarStatus(StatusChamado.FINALIZADO);
+    const historico = new HistoricoChamado(chamado, usuario, statusAnterior, chamado.status);
+
+    return this.chamados.salvarComHistorico(chamado, historico);
+  }
+
+  async reabrir(id: number, dados: ReabrirChamadoDto, usuario: Usuario) {
+    const chamado = await this.buscarChamadoDoSolicitante(id, usuario);
+    if (chamado.status !== StatusChamado.RESOLVIDO) {
+      throw new ConflictException('Só é possível reabrir chamados resolvidos');
+    }
+
+    const statusAnterior = chamado.status;
+    chamado.mudarStatus(StatusChamado.EM_ATENDIMENTO);
+    const historico = new HistoricoChamado(
+      chamado,
+      usuario,
+      statusAnterior,
+      chamado.status,
+      dados.comentario,
+    );
+
+    return this.chamados.salvarComHistorico(chamado, historico);
+  }
+
   async buscarPorId(id: number, usuario: Usuario) {
     const chamado = await this.chamados.findOne(id, {
       populate: ['solicitante.setor', 'tecnico.usuario', 'categoria'],
@@ -147,6 +177,18 @@ export class ChamadosService {
     );
 
     return { chamado, historico };
+  }
+
+  private async buscarChamadoDoSolicitante(id: number, usuario: Usuario) {
+    const chamado = await this.chamados.findOne(id);
+    if (!chamado) {
+      throw new NotFoundException('Chamado não encontrado');
+    }
+    if (chamado.solicitante.id !== usuario.id) {
+      throw new ForbiddenException('Só quem abriu o chamado pode confirmar ou reabrir');
+    }
+
+    return chamado;
   }
 
   private async buscarChamadoDoResponsavel(id: number, usuario: Usuario) {

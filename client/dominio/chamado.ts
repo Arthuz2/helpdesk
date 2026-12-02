@@ -40,9 +40,14 @@ export interface Pessoa {
   papel: Papel;
 }
 
+export interface Tecnico {
+  id: number;
+  usuario: Pessoa;
+}
+
 export interface ChamadoCompleto extends Chamado {
   solicitante: Usuario;
-  tecnico: { id: number; usuario: Pessoa } | null;
+  tecnico: Tecnico | null;
 }
 
 export interface RegistroDoHistorico {
