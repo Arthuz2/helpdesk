@@ -133,7 +133,7 @@ export class ChamadosService {
     const tecnico = await this.buscarTecnico(usuario);
 
     return this.chamados.find(
-      { status: StatusChamado.EM_ATENDIMENTO, tecnico },
+      { status: { $in: [StatusChamado.EM_ATENDIMENTO, StatusChamado.RESOLVIDO] }, tecnico },
       { populate: ['solicitante', 'categoria'], orderBy: { abertoEm: 'ASC', id: 'ASC' } },
     );
   }
